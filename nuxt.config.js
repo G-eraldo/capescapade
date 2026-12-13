@@ -13,10 +13,6 @@ export default defineNuxtConfig({
       meta: [
         { name: 'theme-color', content: '#183347' },
         { name: 'google-site-verification', content: '5H_NRK764N0AeBzyBFS0xP_4OzEnOaLZGAypmJTZcX8' }
-      ],
-      script: [
-        { src: 'https://www.googletagmanager.com/gtag/js?id=G-63GPV95D24', async: true },
-        { innerHTML: "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-63GPV95D24');" }
       ]
     }
   },
