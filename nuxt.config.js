@@ -1,0 +1,17 @@
+import tailwindcss from '@tailwindcss/vite'
+
+export default defineNuxtConfig({
+  compatibilityDate: '2025-07-15',
+  devtools: { enabled: false },
+  modules: ['@pinia/nuxt'],
+  css: ['~/assets/css/main.css'],
+  vite: { plugins: [tailwindcss()] },
+  app: {
+    head: {
+      htmlAttrs: { lang: 'fr' },
+      link: [{ rel: 'icon', href: '/embleme.svg', type: 'image/svg+xml' }],
+      meta: [{ name: 'theme-color', content: '#183347' }]
+    }
+  },
+  nitro: { prerender: { routes: ['/sitemap.xml', '/robots.txt'] } }
+})
