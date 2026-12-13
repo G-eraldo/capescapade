@@ -23,6 +23,7 @@ Les boutons utilisent actuellement les adresses publiques des prestataires. Aucu
 - Vérifier les prix et les conditions du jour auprès des prestataires puis actualiser la date du relevé dans la [page de guide](app/pages/[category]/[slug].vue).
 - Vérifier les coordonnées de La Fabrique du Code et de l’hébergeur IONOS dans les [mentions légales](app/pages/mentions-legales.vue).
 - Les URL canoniques, le fichier robots.txt et le plan XML utilisent déjà `https://capescapade.fr`. L’achat du domaine, le DNS, le déploiement et Search Console sont séparés du projet local.
-- Les favoris restent dans le stockage local du navigateur. Aucun outil publicitaire ou de suivi d’audience n’est installé.
+- Les favoris restent dans le stockage local du navigateur. Aucun outil publicitaire n’est installé.
+- Google Analytics 4 (`G-63GPV95D24`, sans Google Tag Manager) ne se charge qu’après un clic sur « Accepter » dans le bandeau de consentement. Le choix est conservé six mois dans le stockage local et reste modifiable par le lien « Gérer les cookies » du pied de page ou dans les [mentions légales](app/pages/mentions-legales.vue). L’identifiant par défaut est défini dans `runtimeConfig.public.gaId` de [nuxt.config.js](nuxt.config.js) ; la variable d’environnement `NUXT_PUBLIC_GA_ID` le remplace au démarrage du serveur, sans recompilation.
 
 Les [notes sur les visuels](VISUELS.md) documentent la provenance des deux illustrations et les licences des photos.
