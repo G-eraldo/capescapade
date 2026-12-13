@@ -44,8 +44,14 @@ export default defineNuxtPlugin((nuxtApp) => {
 
   watch(consent.choice, (value) => { if (value === 'accepted') loadGa4() })
 
+  let pending = false
   router.afterEach((to, from) => {
-    if (to.fullPath !== from.fullPath) nuxtApp.hooks.hookOnce('page:finish', () => nextTick(pageView))
+    if (to.path !== from.path) pending = true
+  })
+  nuxtApp.hook('page:finish', () => {
+    if (!pending) return
+    pending = false
+    nextTick(pageView)
   })
 
   window.addEventListener('storage', (event) => {
