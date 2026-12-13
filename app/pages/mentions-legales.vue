@@ -2,7 +2,8 @@
 definePageMeta({ layout: 'default' })
 
 const title = 'Mentions légales – Cap Escapade'
-const description = 'Coordonnées de l’éditeur, du directeur de la publication et de l’hébergeur de Cap Escapade. Informations sur les réservations, les liens affiliés et les images.'
+const description = 'Coordonnées de l’éditeur, du directeur de la publication et de l’hébergeur de Cap Escapade. Informations sur les réservations, les liens affiliés, les images et la mesure d’audience.'
+const { enabled: analytics, choice, reopen } = useAnalyticsConsent()
 useSeoMeta({ title, description, ogTitle: title, ogDescription: description, robots: 'noindex, follow' })
 </script>
 
@@ -44,6 +45,20 @@ useSeoMeta({ title, description, ogTitle: title, ogDescription: description, rob
       <section class="mt-9 max-w-3xl">
         <h2 class="mb-3 text-3xl">Favoris</h2>
         <p>Votre navigateur conserve la liste des guides que vous enregistrez sur cet appareil. Vous pouvez <NuxtLink class="subtle-link" to="/a-propos#favoris">consulter les instructions pour supprimer vos favoris</NuxtLink>.</p>
+      </section>
+      <section id="cookies" class="mt-9 max-w-3xl scroll-mt-6">
+        <h2 class="mb-3 text-3xl">Cookies et mesure d’audience</h2>
+        <template v-if="analytics">
+          <p>Cap Escapade utilise Google Analytics 4, fourni par Google Ireland Limited, pour compter les visites et savoir quels guides sont consultés. Cet outil ne se charge qu’après votre accord, donné dans le bandeau de consentement. Si vous refusez, ou tant que vous n’avez pas choisi, aucun script ni cookie de mesure n’est déposé.</p>
+          <p class="mt-3">Après accord, Google Analytics dépose les cookies <code>_ga</code> et <code>_ga_*</code>, conservés jusqu’à 13 mois, et reçoit l’adresse de la page, la page précédente, le titre, des informations techniques sur le navigateur et l’adresse IP de connexion. Les signaux Google et la personnalisation publicitaire sont désactivés. Des données peuvent être traitées hors de l’Union européenne par Google.</p>
+          <p class="mt-3">Votre choix est enregistré dans le stockage local de votre navigateur pendant six mois, puis le bandeau vous est de nouveau proposé. Vous pouvez le modifier à tout moment ici ou avec le lien « Gérer les cookies » en bas de chaque page. Un refus après un accord supprime les cookies de mesure de ce site.</p>
+          <p class="mt-3">Cette mesure repose sur votre consentement, que vous pouvez retirer à tout moment aussi facilement que vous l’avez donné. Google Analytics conserve les données d’événements 14 mois au plus. Pour exercer vos droits d’accès, de rectification, d’effacement ou d’opposition, écrivez à l’éditeur à l’adresse indiquée plus haut. Vous pouvez aussi adresser une réclamation à la CNIL.</p>
+          <ClientOnly>
+            <p class="mt-4 text-sm text-stoneblue">Votre choix actuel : {{ choice === 'accepted' ? 'mesure d’audience acceptée' : choice === 'refused' ? 'mesure d’audience refusée' : 'aucun choix enregistré' }}.</p>
+          </ClientOnly>
+          <button type="button" class="consent-btn mt-4" @click="reopen">Modifier mon choix</button>
+        </template>
+        <p v-else>Cap Escapade n’utilise aucun outil de mesure d’audience ni cookie publicitaire.</p>
       </section>
     </article>
   </div>

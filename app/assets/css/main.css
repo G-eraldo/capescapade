@@ -51,6 +51,7 @@
   .icon-btn { @apply grid place-items-center size-11 rounded-full hover:bg-black/5; }
   .pill { @apply inline-flex items-center gap-2 shrink-0 rounded-full border border-ink/20 px-4 py-2.5 text-sm font-medium hover:border-ink; }
   .pill[aria-pressed=true] { @apply bg-ink border-ink text-white; }
+  .consent-btn { @apply inline-flex min-w-32 justify-center items-center rounded-full border-2 border-ink bg-white px-6 py-3 font-semibold text-ink hover:bg-ink hover:text-white; }
   .subtle-link { @apply underline decoration-ink/35 underline-offset-4 hover:text-rust; }
 }
 @media (max-width: 1050px) { .wrap { width: 91%; } }
