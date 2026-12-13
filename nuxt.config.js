@@ -10,7 +10,10 @@ export default defineNuxtConfig({
     head: {
       htmlAttrs: { lang: 'fr' },
       link: [{ rel: 'icon', href: '/embleme.svg', type: 'image/svg+xml' }],
-      meta: [{ name: 'theme-color', content: '#183347' }]
+      meta: [
+        { name: 'theme-color', content: '#183347' },
+        { name: 'google-site-verification', content: '5H_NRK764N0AeBzyBFS0xP_4OzEnOaLZGAypmJTZcX8' }
+      ]
     }
   },
   nitro: { prerender: { routes: ['/sitemap.xml', '/robots.txt'] } }
