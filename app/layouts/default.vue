@@ -1,5 +1,5 @@
 <script setup>
-const { reopen } = useAnalyticsConsent()
+const { enabled: analytics, reopen } = useAnalyticsConsent()
 </script>
 
 <template>
@@ -15,10 +15,10 @@ const { reopen } = useAnalyticsConsent()
           <NuxtLink to="/escales-croisiere" class="hover:text-rust">Escales de croisière</NuxtLink>
           <NuxtLink to="/a-propos" class="hover:text-rust">À propos et crédits</NuxtLink>
           <NuxtLink to="/mentions-legales" class="hover:text-rust">Mentions légales</NuxtLink>
-          <button type="button" class="hover:text-rust" @click="reopen">Gérer les cookies</button>
+          <button v-if="analytics" type="button" class="hover:text-rust" @click="reopen">Gérer les cookies</button>
         </nav>
       </div>
     </footer>
-    <ClientOnly><ConsentBanner /></ClientOnly>
+    <ClientOnly v-if="analytics"><ConsentBanner /></ClientOnly>
   </div>
 </template>

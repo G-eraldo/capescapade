@@ -1,6 +1,10 @@
 export const CONSENT_KEY = 'capescapade-consentement-mesure'
 export const CONSENT_MAX_AGE = 1000 * 60 * 60 * 24 * 182
 
+export function isGaId(value) {
+  return typeof value === 'string' && /^G-[A-Z0-9]{4,20}$/.test(value.trim())
+}
+
 export function readConsent(raw, now = Date.now()) {
   try {
     const value = JSON.parse(raw)

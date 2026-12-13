@@ -1,7 +1,8 @@
-import { CONSENT_KEY, readConsent } from '~/utils/consent.js'
+import { CONSENT_KEY, isGaId, readConsent } from '~/utils/consent.js'
 
 export default defineNuxtPlugin((nuxtApp) => {
-  const id = useRuntimeConfig().public.gaId
+  const id = String(useRuntimeConfig().public.gaId || '').trim()
+  if (!isGaId(id)) return
   const consent = useAnalyticsConsent()
   const router = useRouter()
 
@@ -15,7 +16,7 @@ export default defineNuxtPlugin((nuxtApp) => {
   }
 
   function loadGa4() {
-    if (!/^G-[A-Z0-9]+$/.test(id || '') || window.__capescapadeGaLoaded) return
+    if (window.__capescapadeGaLoaded) return
     window.__capescapadeGaLoaded = true
     window.dataLayer = window.dataLayer || []
     window.gtag = function gtag() { window.dataLayer.push(arguments) }
