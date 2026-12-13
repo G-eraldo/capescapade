@@ -1,0 +1,42 @@
+export default {
+  updated: '2026-12-13',
+  table: {
+    title: 'Deux villages ou davantage, quel billet de train choisir ?',
+    head: ['Plein tarif adulte', '3 trajets', 'Carte 1 jour'],
+    rows: [
+      ['Tranche A, 5 € le trajet', '15 €', '22 €'],
+      ['Tranche B, 8 € le trajet', '24 €', '29,50 €'],
+      ['Tranche C, 10 € le trajet', '30 €', '35 €']
+    ],
+    note: 'Exemple historique du 14 mars au 1er novembre 2026, hors autres services du parc. Consultez le calendrier de votre escale avant d’utiliser ces montants. Ils ne constituent pas une grille pour la saison suivante.'
+  },
+  sections: [
+    ['Du terminal de croisière à La Spezia Centrale',
+      'À la sortie de la zone portuaire, le premier lieu à repérer est le terminal des navettes, Largo Michele Fiorillo. La gare de La Spezia Centrale se trouve Piazzale Medaglie d’Oro. Prévoyez le déplacement entre les deux dans votre itinéraire aller et retour.',
+      'La fiche Shore Experience donne deux points de départ. Le rendez-vous de 9 h 30 se tient au terminal et celui de 10 h à la gare. L’horaire du billet fait foi. Si vous avez choisi le départ en gare, gardez du temps pour quitter le navire, prendre la navette du port et retrouver le groupe avant le départ.'],
+    ['Un itinéraire à deux arrêts par Vernazza et Manarola',
+      'À La Spezia Centrale, cherchez un train qui dessert Vernazza. Vérifiez les arrêts plutôt que la seule destination finale affichée. Commencer par le village le plus éloigné des deux permet ensuite de vous rapprocher du navire à chaque étape.',
+      'À Vernazza, descendez de la gare vers le petit port et la place au bord de l’eau. Si la pause déjeuner s’éternise, regardez déjà le prochain train vers La Spezia. Vous pourrez décider sur le quai s’il reste assez de temps pour descendre à Manarola.',
+      'À Manarola, rejoignez le bord de mer et le point de vue sur les maisons colorées. Revenez ensuite à la gare pour le dernier trajet vers La Spezia Centrale. Ce programme relie les villages en train, sans dépendre de l’ouverture d’un sentier côtier.'],
+    ['Quand la Cinque Terre Train Card devient-elle rentable ?',
+      'Le trajet La Spezia, Vernazza, Manarola, puis La Spezia représente trois billets par personne. Dans les trois tranches saisonnières du tableau, les billets séparés étaient moins chers pour cet itinéraire si l’on compte uniquement le train. À deux adultes en tranche B, cela donnait 48 € de trajets contre 59 € de cartes.',
+      'Avec un troisième village, vous passez en général à quatre trajets. Aux mêmes tarifs, cela donnait 20 €, 32 € ou 40 € par personne. La carte prenait alors l’avantage dans les tranches B et C. En tranche A, les quatre billets restaient moins chers de 2 €. Pensez aussi aux services du parc que vous utiliserez réellement.',
+      'Hors saison, refaites le calcul avec les billets proposés par Trenitalia à votre date. Le parc distingue la Trekking Card et la Train Card. Vérifiez que la carte choisie comprend bien les déplacements en train régional.'],
+    ['Que comprend une excursion accompagnée ?',
+      'Le budget de référence de Shore Experience revient à 118 € pour deux adultes. Sur Viator, le programme consulté annonce quatre villages avec un guide et les trains régionaux inclus. Il cite Riomaggiore, Manarola, Vernazza et Monterosso. Comparez la langue, le temps libre par village et la taille du groupe à la date retenue.',
+      'La fiche Viator exclut le transfert entre le port et la gare ainsi que les repas. Même avec un rendez-vous au terminal, demandez si le groupe marche jusqu’à la gare et quelle distance il faut parcourir. Pour une première visite avec des pauses libres, l’itinéraire autonome à deux villages peut mieux convenir.'],
+    ['Quelle marge garder pour le retour au bateau ?',
+      'Supposons une heure limite à bord de 17 h. Si vous réservez 45 minutes de la gare au navire et 30 minutes supplémentaires pour les imprévus, visez une arrivée à La Spezia Centrale avant 15 h 45. Ces durées sont des hypothèses de calcul. Remplacez-les par celles de votre escale.',
+      'Repérez les deux dernières arrivées compatibles avec cette limite et prenez la première. En cas de perturbation annoncée, gardez un seul arrêt ou reportez la sortie. Vérifiez aussi que le train retenu s’arrête bien dans le village où vous comptez monter.']
+  ],
+  relatedTip: {
+    after: 3,
+    slug: 'civitavecchia',
+    text: 'Si votre bateau passe aussi par Civitavecchia, pensez à ajouter les trajets portuaires au',
+    label: 'budget du train pour Rome'
+  },
+  sources: [
+    ['Parc national des Cinque Terre · cartes, périodes et tarifs', 'https://www.parconazionale5terre.it/Fpage.php?id=396'],
+    ['Trenitalia · liaisons et billets pour les Cinque Terre', 'https://www.trenitalia.com/it/regionale/collegamenti-regionale/cinque-terre-in-treno.html']
+  ]
+}

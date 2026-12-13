@@ -2,6 +2,7 @@
 definePageMeta({ layout: 'default' })
 const title = 'À propos et crédits – Cap Escapade'
 const description = 'Comment sont préparés les guides, comment sont calculés les budgets et à qui appartiennent les photos de Cap Escapade.'
+useSiteGraph({ path: '/a-propos', name: title, description })
 useSeoMeta({ title, description, ogTitle: title, ogDescription: description })
 const photos = [
   {
@@ -47,6 +48,7 @@ const photos = [
     <article class="mx-auto max-w-3xl">
       <h1 class="headline">À propos de Cap Escapade</h1>
       <p class="text-xl mt-7 leading-relaxed">Combien prévoir pour deux places en nacelle ? Peut-on rejoindre Rome pendant une escale ? Nos guides rassemblent les prix et les détails de trajet qui font la différence au moment de choisir.</p>
+      <p class="mt-4 leading-relaxed">La rédaction de Cap Escapade, éditée par La Fabrique du Code, prépare ces comparatifs à partir des offres publiques, des horaires des transports et des informations des lieux visités. Les exemples de parcours et de budget sont des simulations. Chaque guide indique sa date de mise à jour et les sources à consulter pour votre départ. Pour signaler un changement, <a href="mailto:contact@lafabriqueducode.fr" class="subtle-link">écrivez à la rédaction</a>.</p>
       <h2 class="mt-10 mb-3 text-3xl">Les offres et les prix</h2>
       <p class="leading-relaxed">Les guides s’appuient sur les informations des prestataires et des offices de tourisme. Le calcul du budget multiplie un tarif adulte de référence par le nombre de voyageurs. Il ne tient pas compte des réductions, des changements de prix ou des frais sur place. La réservation et le paiement se font sur le site du vendeur. Quand une réservation peut nous rapporter une commission, la mention « Lien affilié » figure près du bouton concerné.</p>
       <h2 id="favoris" class="mt-10 mb-3 text-3xl">Vos favoris</h2>

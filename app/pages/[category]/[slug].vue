@@ -1,57 +1,103 @@
 <script setup>
-definePageMeta({ layout: 'default', key: route => route.path })
 import { ChevronRight, MapPin, Clock3, ArrowUpRight, Compass } from '@lucide/vue'
 import { guides, categories } from '#shared/guides.js'
+
+definePageMeta({ key: route => route.path })
 const route = useRoute()
 const item = guides.find(g => g.slug === route.params.slug && g.category === route.params.category)
 if (!item) throw createError({ statusCode: 404 })
+
+const loadArticle = import.meta.glob('../../data/guides/*.js', { import: 'default' })
+const { updated, table, sections, sources, relatedTip } = await loadArticle['../../data/guides/' + item.slug + '.js']()
 const category = categories[item.category]
-const title = item.title + ' – Cap Escapade'
+const title = item.seoTitle + ' – Cap Escapade'
 const related = guides.filter(g => g.category === item.category && g.slug !== item.slug)
+const linkedGuide = related.find(g => g.slug === relatedTip?.slug)
 const image = '/images/' + item.image + '.webp'
-useSeoMeta({ title, description: item.summary, ogTitle: title, ogType: 'article', ogImage: 'https://capescapade.fr' + image, ogDescription: item.summary })
+const updateLabel = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(updated))
+useSiteGraph({ path: item.path, name: item.title, description: item.description, guide: item, category, updated })
+useSeoMeta({
+  title, description: item.description, author: 'Cap Escapade',
+  ogTitle: item.title, ogType: 'article', ogImage: 'https://capescapade.fr' + image,
+  ogImageAlt: item.alt, ogDescription: item.description, articleModifiedTime: updated
+})
 </script>
 
 <template>
   <div class="wrap pb-16">
     <nav aria-label="Fil d’Ariane" class="flex flex-wrap gap-2.5 items-center text-sm text-stoneblue pt-7 sm:pt-10">
-      <NuxtLink class="hover:text-rust" to="/">Accueil</NuxtLink>
-      <ChevronRight :size="14" />
-      <NuxtLink class="hover:text-rust" :to="'/' + item.category">{{ category.label }}</NuxtLink>
-      <ChevronRight :size="14" />
-      <span class="text-ink">{{ item.place }}</span>
+      <NuxtLink to="/" class="hover:text-rust">Accueil</NuxtLink>
+      <ChevronRight :size="14" aria-hidden="true" />
+      <NuxtLink :to="'/' + item.category" class="hover:text-rust">{{ category.label }}</NuxtLink>
+      <ChevronRight :size="14" aria-hidden="true" />
+      <span class="text-ink" aria-current="page">{{ item.place }}</span>
     </nav>
     <article>
-      <h1 class="headline max-w-5xl mt-7">{{ item.title }}</h1>
-      <div class="flex flex-wrap justify-between items-center mt-5 mb-7 gap-3">
-        <div class="flex flex-wrap gap-x-6 gap-y-2 items-center text-stoneblue">
+      <h1 class="headline max-w-5xl mt-7 text-balance">{{ item.title }}</h1>
+      <div class="flex items-center justify-between flex-wrap gap-3 mt-5 mb-7">
+        <div class="flex gap-x-5 gap-y-2 flex-wrap text-sm text-stoneblue">
           <span class="flex gap-2 items-center"><MapPin :size="17" /> {{ item.place }}, {{ item.country }}</span>
           <span class="flex gap-2 items-center"><Clock3 :size="17" /> {{ item.duration }}</span>
         </div>
-        <FavoriteButton :item="item" class="border border-ink/20 px-4 py-2.5 text-sm hover:bg-white" v-slot="{ liked }">
+        <FavoriteButton :item="item" class="pill" v-slot="{ liked }">
           {{ liked ? 'Dans mes favoris' : 'Ajouter aux favoris' }}
         </FavoriteButton>
       </div>
       <img :src="image" :srcset="'/images/' + item.image + '-800.webp 800w, ' + image + ' 1536w'"
         sizes="(max-width: 700px) 100vw, 88vw" fetchpriority="high" :alt="item.alt"
         class="w-full aspect-[1.4] sm:aspect-[2.3] lg:aspect-[2.55] object-cover object-[center_18%] rounded-2xl">
-      <div class="grid md:grid-cols-[minmax(0,1fr)_minmax(300px,34%)] mt-9 lg:mt-12 gap-x-10 xl:gap-x-20 items-start">
-        <p class="font-serif text-[1.32rem] leading-relaxed">{{ item.summary }}</p>
-        <BookingPanel :item="item" class="my-8 md:my-0 md:col-start-2 md:row-start-1 md:row-span-2 md:sticky md:top-6" />
-        <div class="max-w-3xl">
-          <div class="bg-[#f9efe6] p-6 rounded-xl md:mt-8">
+      <div class="grid md:grid-cols-[minmax(0,1fr)_minmax(290px,32%)] mt-8 lg:mt-11 gap-x-9 xl:gap-x-18 items-start">
+        <div>
+          <p class="text-stoneblue text-sm mb-4">Par <NuxtLink to="/a-propos" class="subtle-link">Cap Escapade</NuxtLink> · Mis à jour le <time :datetime="updated">{{ updateLabel }}</time></p>
+          <p class="font-serif text-[1.32rem] leading-relaxed">{{ item.summary }}</p>
+          <details class="my-6 border-y border-rule py-4">
+            <summary class="font-semibold">Dans ce guide</summary>
+            <nav aria-label="Sommaire du guide" class="mt-4 flex flex-col gap-3 text-sm text-stoneblue">
+              <a class="subtle-link" href="#comparatif">{{ table.title }}</a>
+              <a v-for="([heading], i) in sections" :key="heading" :href="'#conseil-' + (i + 1)" class="subtle-link">{{ heading }}</a>
+              <a class="subtle-link" href="#sources">Sources et tarifs</a>
+            </nav>
+          </details>
+        </div>
+        <div class="mb-9 md:mb-0 md:col-start-2 md:row-start-1 md:row-span-2 md:self-start md:sticky md:top-6">
+          <BookingPanel :item="item" />
+        </div>
+        <div class="min-w-0 max-w-3xl">
+          <section id="comparatif" class="scroll-mt-6">
+            <h2 class="text-[1.75rem] leading-tight mb-5" id="table-title">{{ table.title }}</h2>
+            <div class="overflow-hidden rounded-xl border border-rule bg-white">
+              <table class="w-full text-left text-sm lg:text-base" aria-labelledby="table-title">
+                <thead class="bg-ink text-paper">
+                  <tr><th v-for="label in table.head" :key="label" scope="col">{{ label }}</th></tr>
+                </thead>
+                <tbody>
+                  <tr v-for="[row, price, other] in table.rows" :key="row" class="border-t border-rule first:border-0">
+                    <th scope="row" class="font-medium">{{ row }}</th><td>{{ price }}</td><td>{{ other }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-sm mt-3 text-stoneblue leading-relaxed">{{ table.note }}</p>
+          </section>
+          <div class="bg-[#f9efe6] p-5 sm:p-6 rounded-xl mt-7">
             <h2 class="flex gap-2 items-center text-xl mb-2 font-semibold"><Compass :size="19" class="text-rust" /> Notre conseil</h2>
             <p class="leading-relaxed">{{ item.tip }}</p>
           </div>
-          <section v-for="[heading, body] in item.sections" :key="heading" class="mt-9">
+          <section v-for="([heading, ...paragraphs], i) in sections" :id="'conseil-' + (i + 1)" :key="heading" class="mt-10 scroll-mt-6">
             <h2 class="text-[1.7rem] leading-tight mb-3">{{ heading }}</h2>
-            <p class="text-[1.07rem] text-stoneblue leading-[1.8]">{{ body }}</p>
+            <p v-for="body in paragraphs" :key="body" class="text-[1.06rem] text-stoneblue leading-[1.8] mt-3">{{ body }}</p>
+            <p v-if="linkedGuide && relatedTip.after === i + 1" class="mt-4 text-[1.06rem] leading-[1.8] text-stoneblue">
+              {{ relatedTip.text }} <NuxtLink class="subtle-link font-medium text-ink" :to="linkedGuide.path">{{ relatedTip.label }}</NuxtLink>.
+            </p>
           </section>
-          <div class="border-t border-rule mt-8 pt-5 flex flex-col gap-2 items-start text-sm">
-            <p class="text-stoneblue">Tarifs et conditions consultés le 13 décembre 2026.</p>
-            <a class="subtle-link flex items-center gap-1" :href="item.url" target="_blank" rel="noopener">{{ item.partner }} <ArrowUpRight :size="15" /></a>
-            <a v-if="item.source" class="subtle-link flex items-center gap-1" :href="item.source[1]" target="_blank" rel="noopener">{{ item.source[0] }} <ArrowUpRight :size="15" /></a>
-          </div>
+          <section id="sources" class="border-t border-rule mt-10 pt-6 flex flex-col gap-3 items-start scroll-mt-6">
+            <h2 class="text-2xl">Sources et tarifs</h2>
+            <p class="text-sm text-stoneblue">Informations consultées le {{ updateLabel }}. Les prix et horaires peuvent changer. Vérifiez les conditions de votre date avant de réserver.</p>
+            <a v-for="[label, href] in [[item.partner + ' · ' + item.offer, item.url], ...sources]" :key="href"
+              class="subtle-link flex items-center gap-1 text-sm" :href="href" target="_blank" rel="noopener">
+              {{ label }} <ArrowUpRight :size="15" aria-hidden="true" />
+            </a>
+          </section>
         </div>
       </div>
     </article>
@@ -61,3 +107,16 @@ useSeoMeta({ title, description: item.summary, ogTitle: title, ogType: 'article'
     </section>
   </div>
 </template>
+
+<style scoped>
+th, td { padding: .85rem clamp(.45rem, 1.15vw, 1.1rem); overflow-wrap: anywhere; }
+td { font-variant-numeric: tabular-nums; }
+thead th { font-weight: 600; }
+@media (max-width: 390px) {
+  table { font-size: .79rem; }
+  th, td { padding: .7rem .4rem; }
+}
+@media (max-height: 740px) {
+  .md\:sticky { position: static; }
+}
+</style>

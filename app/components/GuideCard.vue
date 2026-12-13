@@ -25,7 +25,7 @@ defineProps({ item: { type: Object, required: true } })
       <p class="mt-3 flex flex-wrap gap-y-1 gap-x-3 items-center text-sm text-stoneblue">
         <span class="inline-flex items-center gap-1.5"><Clock3 :size="15" /> {{ item.duration }}</span>
         <span class="size-1 rounded-full bg-ink/35" />
-        <span>Dès <strong class="font-bold text-ink">{{ euros(item.price) }}</strong> / adulte</span>
+        <span>{{ item.slug === 'blois' ? 'Tarif habituel' : 'Dès' }} <strong class="font-bold text-ink">{{ euros(item.price) }}</strong> / adulte</span>
       </p>
     </NuxtLink>
     <FavoriteButton :item="item" class="absolute top-3.5 right-3.5 bg-white size-10 justify-center hover:bg-orange-50 shadow-sm" />

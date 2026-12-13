@@ -4,27 +4,36 @@ Guide francophone de vols en montgolfière et d’escales de croisière. L’app
 
 ## Travailler en local
 
-Avec Node 24 et npm, lancer `npm ci` sur une nouvelle copie du projet, puis `npm run dev`. Nuxt affiche l’adresse locale dans le terminal.
+Utiliser Node 22 et npm. Sur une nouvelle copie du projet, lancer `npm ci`, puis `npm run dev`.
 
-- `npm test` contrôle les données, la recherche, les chemins et les médias.
-- `npm run build` construit la version serveur. `npm run preview` la lance en local.
-- `npm run generate` produit le site statique dans `.output/public`.
+- `npm test` contrôle les données, la recherche, les chemins, les médias, le consentement et les graphes Schema.org.
+- `npm run build` construit le serveur Nitro. `npm run start` le lance sur le port 3000 par défaut.
+- Dans un second terminal, `node tests/production.js http://127.0.0.1:3000` vérifie les réponses HTTP, le sitemap, les titres et les URL canoniques, les pages écartées de l’index, les liens Viator, le JSON-LD des pages publiques et une erreur 404. Le script ne suit pas les liens commerciaux.
 
-## Publier un guide
+## Mettre à jour un guide
 
-Modifier [shared/guides.js](shared/guides.js). Chaque objet contient une catégorie, un identifiant unique, des informations pratiques, un tarif adulte, une offre source et un texte. Les rubriques, la recherche, les favoris et le plan du site se mettent à jour à partir de cette liste. Ajouter dans `public/images/` les deux versions WebP du visuel, par exemple `rome.webp` et `rome-800.webp`. Reporter les crédits sur [la page à propos](app/pages/a-propos.vue).
+Le catalogue [shared/guides.js](shared/guides.js) fournit la catégorie, le slug, le résumé, les titres, le tarif adulte, le prestataire et les liens. Les rubriques, la recherche, les favoris et le plan du site utilisent cette liste.
 
-## Activer l’affiliation
+Le fichier correspondant dans [app/data/guides](app/data/guides) porte le nom du slug. Il contient le tableau, les sections, les sources et la date de révision. Le champ `relatedTip` ajoute un lien vers un autre guide de la rubrique après la section numérotée par `after` (à partir de 1). Renseigner aussi le conseil correspondant dans le comparatif de la rubrique. Mettre à jour `updated` après relecture du contenu et des conditions. Conserver la période de validité des tarifs saisonniers. Vérifier les exemples de calcul quand un tarif change.
 
-Les boutons utilisent actuellement les adresses publiques des prestataires. Aucun revenu ne peut être attribué à ces liens ordinaires. Après validation par un partenaire, ajouter la propriété facultative `affiliateUrl` au guide concerné avec le lien HTTPS complet généré dans son tableau de bord. Conserver `url` pour la source éditoriale. Utiliser une campagne par guide. Le bouton affiche alors une mention d’affiliation et reçoit l’attribut `rel="sponsored noopener"`.
+Pour un nouveau guide, ajouter les deux versions WebP du visuel dans `public/images/`, par exemple `rome.webp` et `rome-800.webp`. Reporter les crédits sur [la page à propos](app/pages/a-propos.vue). Les [notes sur les visuels](VISUELS.md) documentent la provenance des illustrations et les licences des photos.
 
-## Avant la mise en ligne
+## Activer les liens affiliés
 
-- Vérifier les prix et les conditions du jour auprès des prestataires puis actualiser la date du relevé dans la [page de guide](app/pages/[category]/[slug].vue).
-- Vérifier les coordonnées de La Fabrique du Code et de l’hébergeur IONOS dans les [mentions légales](app/pages/mentions-legales.vue).
-- Les URL canoniques, le fichier robots.txt et le plan XML utilisent déjà `https://capescapade.fr`. L’achat du domaine, le DNS, le déploiement et Search Console sont séparés du projet local.
-- Les favoris restent dans le stockage local du navigateur. Aucun outil publicitaire n’est installé.
-- Google Analytics 4 (sans Google Tag Manager) s’active uniquement si la variable d’environnement `NUXT_PUBLIC_GA_ID` contient un identifiant de mesure `G-…`. Elle alimente `runtimeConfig.public.gaId` au démarrage du serveur, sans recompilation. L’identifiant n’est pas écrit dans le code : il se règle dans Dokploy. Variable vide ou absente : ni bandeau, ni lien « Gérer les cookies », ni script Google, et les mentions légales indiquent l’absence de mesure d’audience.
-- Avec un identifiant, gtag.js ne se charge qu’après un clic sur « Accepter » dans le bandeau de consentement. Le choix est conservé six mois dans le stockage local et reste modifiable par le lien « Gérer les cookies » du pied de page ou dans les [mentions légales](app/pages/mentions-legales.vue).
+Dans [shared/guides.js](shared/guides.js), renseigner `viator.affiliateUrl` avec le lien HTTPS généré par Viator pour l’activité indiquée dans `viator.url`. Conserver cette URL publique pour identifier la fiche. Une campagne par guide permet de distinguer les réservations. Un champ vide conserve le lien ordinaire, sans attribution de commission.
 
-Les [notes sur les visuels](VISUELS.md) documentent la provenance des deux illustrations et les licences des photos.
+Le premier bouton des six guides ouvre Viator. À Chenonceau, Viator fournit le tarif du calculateur. Dans les cinq autres guides, le budget indique le nom du prestataire comparé et un lien secondaire vers son offre. Pour activer l’affiliation de ce prestataire, renseigner `affiliateUrl` directement sur le guide. Chaque lien rémunéré porte la mention « Lien affilié » et l’attribut `rel="sponsored noopener"`.
+
+## Lire les clics dans GA4
+
+Le flux web de Cap Escapade utilise les mesures améliorées pour les clics sortants et les changements de page dans l’historique. Garder les deux options activées. La balise gère les pages vues, y compris les navigations Nuxt, après accord du lecteur.
+
+Dans une exploration libre, ajouter « ID du lien » en lignes et « Nombre d’événements » en valeurs. Filtrer sur le nom d’événement `click` et les ID commençant par `affiliate-viator-`. Par exemple, `affiliate-viator-amboise` distingue le bouton Viator de la source documentaire du même guide. Les liens ordinaires sont exclus du filtre. Une réservation et sa commission se vérifient chez le partenaire.
+
+## Mise en ligne et contrôles
+
+- Conserver le serveur Node de Nuxt dans Dokploy. Les en-têtes sont définis par [le plugin Nitro](server/plugins/security.js). Ils ne sont pas inclus dans les fichiers statiques de `npm run generate`.
+- En production, la politique CSP utilise les empreintes des scripts de démarrage et styles produits par Nuxt. Après une mise à jour de Nuxt, vérifier le rendu, la navigation et la console du navigateur. Le proxy doit transmettre le protocole HTTPS dans `X-Forwarded-Proto` pour activer HSTS derrière Traefik. Éviter d’ajouter une deuxième politique CSP sur le proxy.
+- Après déploiement, exécuter `node tests/production.js https://capescapade.fr` pour contrôler aussi les en-têtes arrivant au navigateur. Les adresses canoniques et le sitemap restent sur ce domaine. La validation Search Console est conservée. Une demande d’indexation ne garantit pas la présence d’une page dans les résultats.
+- Le serveur lit `NUXT_PUBLIC_GA_ID` au démarrage. Sans identifiant valide, la mesure et le bandeau restent désactivés. Avec un identifiant valide, la balise Google Analytics 4 se charge uniquement après accord. Le choix reste modifiable dans le pied de page et sur la [page de confidentialité](app/pages/confidentialite.vue).
+- Au 13 décembre 2026, la conservation GA4 est réglée sur 14 mois pour les événements et les utilisateurs, avec réinitialisation de la durée pour l’identifiant utilisateur à chaque nouvelle activité. La fonction Requests de Dokploy est désactivée. Si les réglages changent, réviser la page de confidentialité. Ne copier aucune ligne de journal contenant une adresse IP dans le dépôt.

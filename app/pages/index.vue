@@ -3,6 +3,7 @@ definePageMeta({ layout: 'default' })
 import { guides } from '#shared/guides.js'
 const title = 'Cap Escapade – Montgolfière et escales de croisière en Europe'
 const description = 'Préparez un vol en montgolfière dans le Val de Loire ou une excursion en Italie depuis votre bateau. Comparez les prix, les durées et les points de départ.'
+useSiteGraph({ path: '/', name: title, description, items: guides })
 useSeoMeta({ title, description, ogTitle: title, ogDescription: description })
 
 const selected = ref('')

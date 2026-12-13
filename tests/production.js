@@ -1,0 +1,83 @@
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { guides, categories } from '../shared/guides.js'
+
+// Vérifications GET uniquement. Aucun script tiers ou bouton marchand n’est exécuté.
+const origin = new URL(process.argv[2] || 'http://127.0.0.1:3000').origin
+const publicOrigin = 'https://capescapade.fr'
+const paths = ['/', '/a-propos', ...Object.keys(categories).map(s => '/' + s), ...guides.map(g => g.path)]
+const privatePaths = ['/favoris', '/mentions-legales', '/confidentialite']
+const titles = new Set()
+
+async function check(path, status = 200) {
+  const response = await fetch(origin + path, { headers: { accept: 'text/html' }, redirect: 'manual' })
+  assert.equal(response.status, status, path)
+  const headers = response.headers
+  assert.equal(headers.get('x-content-type-options'), 'nosniff', path)
+  assert.equal(headers.get('x-frame-options'), 'DENY', path)
+  assert.ok(headers.has('permissions-policy') && headers.has('referrer-policy'), path)
+  if (origin.startsWith('https:')) assert.match(headers.get('strict-transport-security') || '', /max-age=[1-9]/, path)
+  const policy = headers.get('content-security-policy') || ''
+  assert.ok(policy.includes("frame-ancestors 'none'") && !policy.includes("'unsafe-inline'"), path)
+  return { body: await response.text(), policy }
+}
+
+const xml = (await check('/sitemap.xml')).body
+assert.deepEqual([...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]).sort(), paths.map(p => publicOrigin + p).sort())
+assert.ok((await check('/robots.txt')).body.includes(publicOrigin + '/sitemap.xml'))
+for (const path of [...paths, ...privatePaths]) {
+  const { body, policy } = await check(path)
+  assert.equal((body.match(/<h1[ >]/g) || []).length, 1, path)
+  const title = body.match(/<title>(.+?)<\/title>/)?.[1]
+  assert.ok(title && !titles.has(title), path)
+  titles.add(title)
+  assert.ok(body.includes('href="' + publicOrigin + path + '"') && body.includes('name="google-site-verification"'), path)
+  assert.equal(/<meta [^>]*content="[^"]*noindex/.test(body), privatePaths.includes(path), path)
+  for (const [, tag, attrs, value] of body.matchAll(/<(script|style)([^>]*)>([\s\S]*?)<\/\1>/gi)) {
+    if (tag === 'script' && (attrs.includes('src=') || attrs.includes('application/'))) continue
+    const token = 'sha256-' + createHash('sha256').update(value).digest('base64')
+    assert.ok(policy.includes(token), 'CSP ' + path + ' ' + tag)
+  }
+  const scripts = [...body.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]+?)<\/script>/g)]
+  if (privatePaths.includes(path)) {
+    assert.equal(scripts.length, 0)
+    continue
+  }
+  assert.equal(scripts.length, 1, path)
+  const data = JSON.parse(scripts[0][1])
+  assert.equal(data['@context'], 'https://schema.org')
+  const graph = data['@graph']
+  const page = graph.find(n => n['@id'] === publicOrigin + path + '#page')
+  assert.equal(page.url, publicOrigin + path)
+  const category = path.slice(1)
+  if (Object.hasOwn(categories, category)) {
+    const comparison = body.match(/<dl[^>]*>([\s\S]*?)<\/dl>/)?.[1]
+    for (const item of guides.filter(g => g.category === category)) {
+      assert.ok(comparison?.includes('href="' + item.path + '"') && comparison.includes(item.partner), path)
+    }
+  }
+  const guide = guides.find(g => g.path === path)
+  if (guide) {
+    const article = graph.find(n => n['@type'] === 'Article')
+    assert.equal(article.headline, guide.title, path)
+    assert.equal(article.description, guide.description, path)
+    assert.equal(page.breadcrumb.itemListElement.at(-1).item, page.url)
+    assert.ok(body.includes('datetime="' + article.dateModified + '"') && body.includes('<table'), path)
+    const { default: { sections, relatedTip } } = await import('../app/data/guides/' + guide.slug + '.js')
+    for (const [heading, ...paragraphs] of sections) {
+      for (const part of [heading, ...paragraphs]) assert.ok(body.includes(part.replaceAll('&', '&amp;')), path + ' ' + heading)
+    }
+    const destination = guide.viator.affiliateUrl || guide.viator.url
+    const primary = body.match(/<aside\b[^>]*>[\s\S]*?(<a [^>]+>)/)?.[1]
+    assert.ok(primary?.includes('href="' + destination.replaceAll('&', '&amp;') + '"'), path)
+    if (guide.viator.affiliateUrl) {
+      assert.ok(primary.includes('rel="sponsored noopener"') && body.includes('Lien affilié'), path)
+      assert.ok(primary.includes('id="affiliate-viator-' + guide.slug + '"'), path)
+    }
+    const next = guides.find(g => g.slug === relatedTip.slug)
+    const section = body.split('id="conseil-' + relatedTip.after + '"')[1]?.split('</section>')[0]
+    assert.ok(section?.includes('href="' + next.path + '"') && section.includes(relatedTip.label), path)
+  }
+}
+await check('/adresse-inexistante', 404)
+console.log(titles.size + ' pages, ' + paths.length + ' graphes, sitemap, robots, CSP, liens et 404 vérifiés sur ' + origin)

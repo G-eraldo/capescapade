@@ -50,7 +50,7 @@ watch(() => route.fullPath, close)
             aria-controls="places" :aria-expanded="destinations" @click="destinations = !destinations">
             Destinations <ChevronDown :size="16" :class="{ 'rotate-180': destinations }" />
           </button>
-          <div v-show="destinations" id="places" class="absolute top-full -right-10 bg-white rounded-2xl shadow-xl border border-rule grid grid-cols-2 gap-10 p-6 min-w-88">
+          <div :class="destinations ? 'grid' : 'hidden'" id="places" class="absolute top-full -right-10 bg-white rounded-2xl shadow-xl border border-rule grid-cols-2 gap-10 p-6 min-w-88">
             <div v-for="country in ['France','Italie']" :key="country" class="grid gap-1">
               <p class="eyebrow mb-2">{{ country }}</p>
               <NuxtLink v-for="item in guides.filter(g => g.country === country)" :key="item.slug" :to="item.path"

@@ -19,10 +19,30 @@ Vérifications effectuées depuis le projet installé le 13 décembre 2026
 
 Même VPS IONOS que DomoKlub, sans numéro de TVA à afficher selon l’éditeur. Compilation et trois tests Node réussis. Les 24 rubriques des six guides sont présentes dans les réponses HTML. Navigation vers les crédits et les favoris testée dans Chromium à 320, 390 et 1 440 px, avec persistance après rechargement.
 
-## Préparer le lancement après l’achat du domaine
+## Reprise après la mise en ligne du 13 décembre 2026
 
-- [ ] Distinguer les traitements de Nuxt de ceux du VPS, publier la page de confidentialité et ses liens.
-- [ ] Configurer les en-têtes HTTP côté serveur et tester la politique de sécurité avec Nuxt.
-- [ ] Enrichir les six guides avec des comparaisons, des exemples chiffrés et des sources vérifiées.
-- [ ] Produire les données Schema.org dans le HTML rendu et vérifier les changements de page.
-- [ ] Compiler, tester les parcours et documenter les preuves et limites du déploiement.
+- [x] Distinguer les traitements de Nuxt de ceux du VPS, ajouter la page de confidentialité et ses liens dans Nuxt.
+- [x] Configurer les en-têtes HTTP côté serveur et tester la politique de sécurité avec Nuxt.
+- [x] Enrichir les six guides avec des comparaisons, des exemples chiffrés et des sources vérifiées.
+- [x] Produire les données Schema.org dans le HTML rendu et vérifier les changements de page.
+- [x] Compiler, tester les parcours et documenter les preuves et limites du déploiement.
+
+Search Console connectée et demandes d’indexation effectuées selon l’éditeur. Le site en ligne a déjà GA4 et son bandeau. Le programme Viator est accepté. Cette révision conserve les URL, la balise Search Console et le paramétrage GA4.
+
+Neuf tests Node et compilation de production sous Node 22 réussis. Vérifications HTTP locales sur 13 pages, dont 10 avec JSON-LD, ainsi que le sitemap, robots.txt et une erreur 404. Dans Chromium, les six guides, les liens, le calculateur, les favoris et la navigation passent à 320, 390 et 1 440 px. Test de refus, d’acceptation et de retrait avec balise GA4 simulée. Contrôle également sans identifiant à 390 px.
+
+- [x] Intégrer les six liens affiliés Viator fournis par l’éditeur en conservant les sources publiques.
+
+## Optimisation et publication de Cap Escapade
+
+- [x] Rattacher le domaine et le flux Analytics au projet OpenSEO, puis inspecter les dix URL.
+- [x] Mettre Viator en avant dans les six guides et distinguer le prix de chaque fournisseur.
+- [x] Enrichir les deux rubriques et ajouter des liens utiles au fil de la lecture.
+- [x] Aligner la confidentialité sur les réglages GA4 et Dokploy et vérifier la mesure après consentement.
+- [x] Tester le rendu, les liens, le consentement et les en-têtes avant publication.
+
+Les réglages observés dans GA4 activent les clics sortants et les changements d’historique. Les deux durées GA4 sont de 14 mois. La réinitialisation pour les données utilisateur est active. La fonction Requests de Dokploy est désactivée, sans indication sur les autres journaux éventuels de l’hébergeur.
+
+Dix tests Node et compilation réussis. Vérification des pages et des liens à 320, 390 et 1 440 px. Test de la balise réelle avec toutes les requêtes vers les tiers interceptées. Un clic identifié pour chacun des deux guides parcourus et une page vue par guide après accord. Aucun envoi de mesure ni clic marchand transmis.
+
+Après publication, lancer `node tests/production.js https://capescapade.fr` puis vérifier les boutons Viator et la mesure dans un navigateur isolé.
