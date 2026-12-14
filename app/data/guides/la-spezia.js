@@ -15,14 +15,15 @@ export default {
   },
   table: {
     includeOffer: false,
-    title: 'La Cinque Terre Train Card vaut-elle le coup pour deux villages ?',
-    head: ['Plein tarif adulte', '3 trajets', 'Carte 1 jour'],
+    title: 'Combien coûtent trois trajets dans les Cinque Terre en 2026 ?',
+    head: ['Période ou tranche', '3 trajets adulte', 'Carte adulte 1 jour'],
     rows: [
+      ['Du 2 novembre au 31 décembre 2026', 'Selon les gares', '17,30 €'],
       ['Tranche A, 5 € le trajet', '15 €', '22 €'],
       ['Tranche B, 8 € le trajet', '24 €', '29,50 €'],
       ['Tranche C, 10 € le trajet', '30 €', '35 €']
     ],
-    note: 'Du 14 mars au 1er novembre 2026, trois billets coûtaient de 5 à 7 € de moins par adulte que la carte, pour le train seul. Ces tarifs historiques ne permettent pas de chiffrer une escale en 2027.'
+    note: 'Les tranches A, B et C s’appliquaient du 14 mars au 1er novembre 2026. Sur cette période, trois billets coûtaient de 5 à 7 € de moins par adulte que la carte pour le train seul. Le calendrier 2027 est à vérifier séparément.'
   },
   sections: [
     ['Du terminal de croisière à La Spezia Centrale',
@@ -35,7 +36,8 @@ export default {
     ['Quand la Cinque Terre Train Card devient-elle rentable ?',
       'Le trajet La Spezia, Vernazza, Manarola, puis La Spezia représente trois billets par personne. Dans les trois tranches saisonnières du tableau, les billets séparés étaient moins chers pour cet itinéraire si l’on compte uniquement le train. À deux adultes en tranche B, cela donnait 48 € de trajets contre 59 € de cartes.',
       'Avec un troisième village, vous passez en général à quatre trajets. Aux mêmes tarifs, cela donnait 20 €, 32 € ou 40 € par personne. La carte prenait alors l’avantage dans les tranches B et C. En tranche A, les quatre billets restaient moins chers de 2 €. Pensez aussi aux services du parc que vous utiliserez réellement.',
-      'Hors saison, refaites le calcul avec les billets proposés par Trenitalia à votre date. Le parc distingue la Trekking Card et la Train Card. Vérifiez que la carte choisie comprend bien les déplacements en train régional.'],
+      'Du 2 novembre au 31 décembre 2026, le parc affiche la Train Card à 17,30 € la journée pour les 12 à 69 ans, soit 34,60 € pour deux adultes. Additionnez les prix de La Spezia à Vernazza, de Vernazza à Manarola et de Manarola à La Spezia. Si le total par adulte reste sous 17,30 €, les billets séparés coûtent moins cher pour le train seul.',
+      'Trenitalia accepte les billets régionaux ordinaires sur cette ligne du 2 novembre 2026 au 19 mars 2027. La période tarifaire de la carte du parc est différente. Pour une escale en 2027, vérifiez le prix applicable et les éventuels travaux avant d’acheter. La Trekking Card seule ne comprend pas les trajets en train.'],
     ['Que comprend une excursion accompagnée ?',
       'Le budget de référence de Shore Experience revient à 118 € pour deux adultes. Sur Viator, le programme consulté annonce quatre villages avec un guide et les trains régionaux inclus. Il cite Riomaggiore, Manarola, Vernazza et Monterosso. Comparez la langue, le temps libre par village et la taille du groupe à la date retenue.',
       'La fiche Viator exclut le transfert entre le port et la gare ainsi que les repas. Même avec un rendez-vous au terminal, demandez si le groupe marche jusqu’à la gare et quelle distance il faut parcourir. Pour une première visite avec des pauses libres, l’itinéraire autonome à deux villages peut mieux convenir.'],

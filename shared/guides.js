@@ -124,7 +124,7 @@ export const guides = [
     price: 229,
     offer: "Vol en nacelle partagée",
     partner: "Viator",
-    summary: "Près de Chenonceau, deux places en montgolfière reviennent à 458 € au tarif de départ relevé sur Viator. Pour un samedi, la promotion de Loire et Montgolfière à 438 € pour deux passe à 488 € avec l’option de remboursement. Vérifiez les conditions de cette option avant de comparer les billets.",
+    summary: "Près de Chenonceau, deux places en montgolfière reviennent à 458 € au tarif de départ relevé sur Viator en décembre 2026. Pour un samedi, l’offre de décembre de Loire et Montgolfière revenait à 438 € pour deux, ou 488 € avec l’option de remboursement. Vérifiez les conditions de cette option avant de comparer les billets.",
     tip: "Enregistrez deux adresses différentes sur votre téléphone. Le vol présenté commence à Saint-Georges-sur-Cher. L’entrée du château est à Chenonceaux.",
     seoTitle: "Montgolfière à Chenonceau pour deux, prix et départ",
     description: "Combien coûte un vol en montgolfière à Chenonceau pour deux ? Comparez les billets, le rendez-vous à Saint-Georges-sur-Cher et la visite du château.",

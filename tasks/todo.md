@@ -62,3 +62,9 @@ Après publication, lancer `node tests/production.js https://capescapade.fr` pui
 - [x] Contrôler l’accès public, le HTML et les sources des six guides.
 - [x] Rendre les réponses et leurs références faciles à retrouver et à citer, avec des métadonnées cohérentes.
 - [x] Tester le rendu et intégrer les vérifications du sitemap, des sources et de llms.txt au contrôle du déploiement.
+
+## Découverte et suivi des citations
+
+- [x] Vérifier les résultats accessibles, les données IA de Search Console et l’état d’IndexNow.
+- [x] Préciser les limites des offres et les calculs, publier le justificatif public IndexNow.
+- [x] Contrôler le rendu local, les montants et le fichier de vérification. Après déploiement, vérifier de nouveau les URL avant leur soumission.

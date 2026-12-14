@@ -39,6 +39,7 @@ export default {
     label: 'possibilités de prise en charge à Amboise'
   },
   sources: [
+    ['Aérocom · conditions du billet de Noël 2026', 'https://www.aerocom.fr/vol-classique-offre-noel/', 'Aérocom (Noël)'],
     ['Aérocom · rendez-vous et déroulement du vol', 'https://www.aerocom.fr/preparer-mon-vol/'],
     ['Domaine de Chambord · durée de visite, stationnement et transports', 'https://www.chambord.org/informations-pratiques/aides-et-faq']
   ]

@@ -4,10 +4,10 @@ export default {
     head: ['Offre observée', 'Par adulte', 'Pour deux'],
     rows: [
       ['Viator, nacelle partagée', '229 €', '458 €'],
-      ['En direct, promotion en semaine', '199 €', '398 €'],
-      ['En direct, promotion 7 j/7', '219 €', '438 €']
+      ['En direct, semaine (déc. 2026)', '199 €', '398 €'],
+      ['En direct, 7 j/7 (déc. 2026)', '219 €', '438 €']
     ],
-    note: 'Les promotions de Loire et Montgolfière sont limitées dans le temps. Les prestations, la durée de vol et les conditions d’annulation varient selon le canal.'
+    note: 'Loire et Montgolfière indiquait une promotion pour les achats jusqu’à la fin du mois du relevé, soit décembre 2026. Le billet 7 j/7 permet de choisir un week-end sous réserve de disponibilité. Vérifiez le site d’envol et les conditions de report auprès du prestataire.'
   },
   sections: [
     ['Quel billet choisir pour un week-end à Chenonceau ?',
