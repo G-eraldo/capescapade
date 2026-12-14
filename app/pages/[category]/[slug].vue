@@ -8,7 +8,7 @@ const item = guides.find(g => g.slug === route.params.slug && g.category === rou
 if (!item) throw createError({ statusCode: 404 })
 
 const loadArticle = import.meta.glob('../../data/guides/*.js', { import: 'default' })
-const { updated, table, sections, sources, relatedTip } = await loadArticle['../../data/guides/' + item.slug + '.js']()
+const { updated, table, sections, sources, relatedTip, ticket } = await loadArticle['../../data/guides/' + item.slug + '.js']()
 const category = categories[item.category]
 const title = item.seoTitle + ' – Cap Escapade'
 const related = guides.filter(g => g.category === item.category && g.slug !== item.slug)
@@ -86,6 +86,13 @@ useSeoMeta({
           <section v-for="([heading, ...paragraphs], i) in sections" :id="'conseil-' + (i + 1)" :key="heading" class="mt-10 scroll-mt-6">
             <h2 class="text-[1.7rem] leading-tight mb-3">{{ heading }}</h2>
             <p v-for="body in paragraphs" :key="body" class="text-[1.06rem] text-stoneblue leading-[1.8] mt-3">{{ body }}</p>
+            <div v-if="ticket?.after === i + 1" class="mt-5 border-l-2 border-rust pl-4">
+              <a :id="'affiliate-getyourguide-ticket-' + item.slug" :href="ticket.url" target="_blank"
+                rel="sponsored noopener" class="subtle-link font-semibold">
+                {{ ticket.label }} sur GetYourGuide <ArrowUpRight class="inline" :size="16" aria-hidden="true" />
+              </a>
+              <p class="text-sm mt-2 text-stoneblue">Billet vendu séparément du vol. Lien affilié pouvant donner lieu à une commission pour Cap Escapade.</p>
+            </div>
             <p v-if="linkedGuide && relatedTip.after === i + 1" class="mt-4 text-[1.06rem] leading-[1.8] text-stoneblue">
               {{ relatedTip.text }} <NuxtLink class="subtle-link font-medium text-ink" :to="linkedGuide.path">{{ relatedTip.label }}</NuxtLink>.
             </p>

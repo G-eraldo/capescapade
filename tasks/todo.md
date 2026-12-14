@@ -46,3 +46,7 @@ Les réglages observés dans GA4 activent les clics sortants et les changements 
 Dix tests Node et compilation réussis. Vérification des pages et des liens à 320, 390 et 1 440 px. Test de la balise réelle avec toutes les requêtes vers les tiers interceptées. Un clic identifié pour chacun des deux guides parcourus et une page vue par guide après accord. Aucun envoi de mesure ni clic marchand transmis.
 
 Après publication, lancer `node tests/production.js https://capescapade.fr` puis vérifier les boutons Viator et la mesure dans un navigateur isolé.
+
+## GetYourGuide
+
+- [x] Ajouter six offres et deux billets, puis contrôler les liens, le rendu et les identifiants de mesure.

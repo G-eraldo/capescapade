@@ -28,6 +28,11 @@ export default {
       'Demandez au pilote quand arrivera la confirmation et comment fixer une autre date en cas de report. Si vous venez une seule fois dans la région, posez aussi la question du remboursement et de la validité restante après une annulation météo.',
       'Quand le vol était prévu pour voir Chambord, vous pouvez garder la sortie au domaine. Les abords du château et le parc sont habituellement accessibles librement, hors restrictions exceptionnelles. Prévoyez séparément les frais de stationnement et les éventuelles entrées.']
   ],
+  ticket: {
+    after: 4,
+    label: 'Billet pour le château de Chambord',
+    url: 'https://www.getyourguide.fr/chateaux-de-la-loire-l7956/chambord-billet-coupe-file-pour-le-chateau-de-chambord-t183794/?partner_id=MCOBRYB&utm_medium=online_publisher'
+  },
   relatedTip: {
     after: 2,
     slug: 'amboise',

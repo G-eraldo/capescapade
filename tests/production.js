@@ -63,7 +63,7 @@ for (const path of [...paths, ...privatePaths]) {
     assert.equal(article.description, guide.description, path)
     assert.equal(page.breadcrumb.itemListElement.at(-1).item, page.url)
     assert.ok(body.includes('datetime="' + article.dateModified + '"') && body.includes('<table'), path)
-    const { default: { sections, relatedTip } } = await import('../app/data/guides/' + guide.slug + '.js')
+    const { default: { sections, relatedTip, ticket } } = await import('../app/data/guides/' + guide.slug + '.js')
     for (const [heading, ...paragraphs] of sections) {
       for (const part of [heading, ...paragraphs]) assert.ok(body.includes(part.replaceAll('&', '&amp;')), path + ' ' + heading)
     }
@@ -71,8 +71,17 @@ for (const path of [...paths, ...privatePaths]) {
     const primary = body.match(/<aside\b[^>]*>[\s\S]*?(<a [^>]+>)/)?.[1]
     assert.ok(primary?.includes('href="' + destination.replaceAll('&', '&amp;') + '"'), path)
     if (guide.viator.affiliateUrl) {
-      assert.ok(primary.includes('rel="sponsored noopener"') && body.includes('Lien affilié'), path)
+      assert.ok(primary.includes('rel="sponsored noopener"') && /Liens? affiliés?/.test(body), path)
       assert.ok(primary.includes('id="affiliate-viator-' + guide.slug + '"'), path)
+    }
+    for (const [offer, prefix] of [[guide.getYourGuide, ''], [ticket, 'ticket-']]) {
+      if (!offer) continue
+      const id = 'affiliate-getyourguide-' + prefix + guide.slug
+      const anchors = [...body.matchAll(/<a [^>]+>/g)].filter(([tag]) => tag.includes('id="' + id + '"'))
+      assert.equal(anchors.length, 1, id)
+      const tag = anchors[0][0]
+      assert.ok(tag.includes('href="' + offer.url.replaceAll('&', '&amp;') + '"'), id)
+      assert.ok(tag.includes('rel="sponsored noopener"'), id)
     }
     const next = guides.find(g => g.slug === relatedTip.slug)
     const section = body.split('id="conseil-' + relatedTip.after + '"')[1]?.split('</section>')[0]

@@ -15,6 +15,10 @@ export const guides = [
   {
     category: "montgolfiere",
     slug: "amboise",
+    getYourGuide: {
+      url: "https://www.getyourguide.fr/amboise-l99999/vol-en-montgolfiere-a-amboise-au-coucher-du-soleil-au-dessus-de-la-vallee-de-la-loire-t602346/?partner_id=MCOBRYB&utm_medium=online_publisher",
+      note: "Vol au coucher du soleil sur la Loire."
+    },
     country: "France",
     place: "Amboise",
     title: "Vol en montgolfière à Amboise, en duo ou en nacelle privée",
@@ -40,6 +44,10 @@ export const guides = [
   {
     category: "escales-croisiere",
     slug: "la-spezia",
+    getYourGuide: {
+      url: "https://www.getyourguide.fr/la-spezia-l1348/cinque-terre-en-train-depuis-la-spezia-t565596/?partner_id=MCOBRYB&utm_medium=online_publisher",
+      note: "Départ de la gare ou du terminal selon la formule."
+    },
     country: "Italie",
     place: "La Spezia",
     title: "Les Cinque Terre en train depuis La Spezia en escale",
@@ -65,6 +73,10 @@ export const guides = [
   {
     category: "escales-croisiere",
     slug: "civitavecchia",
+    getYourGuide: {
+      url: "https://www.getyourguide.fr/rome-l33/rome-a-votre-rythme-bus-de-civitavecchia-t51183/?partner_id=MCOBRYB&utm_medium=online_publisher",
+      note: "Bus aller-retour et visite libre de Rome."
+    },
     country: "Italie",
     place: "Civitavecchia",
     title: "De Civitavecchia à Rome en escale, train ou navette ?",
@@ -90,6 +102,10 @@ export const guides = [
   {
     category: "montgolfiere",
     slug: "chenonceau",
+    getYourGuide: {
+      url: "https://www.getyourguide.fr/saint-georges-sur-cher-l199879/vol-en-montgolfiere-au-dessus-du-chateau-de-chenonceau-t606717/?partner_id=MCOBRYB&utm_medium=online_publisher",
+      note: "Vol au départ de Saint-Georges-sur-Cher."
+    },
     country: "France",
     place: "Chenonceau",
     title: "Un vol en montgolfière à deux près de Chenonceau",
@@ -114,6 +130,10 @@ export const guides = [
   {
     category: "escales-croisiere",
     slug: "livourne",
+    getYourGuide: {
+      url: "https://www.getyourguide.fr/livourne-l427/excursion-a-livourne-florence-la-tour-de-pise-et-l-accademia-t80967/?partner_id=MCOBRYB&utm_medium=online_publisher",
+      note: "Florence et Pise, entrées selon la formule."
+    },
     country: "Italie",
     place: "Livourne",
     title: "Pise ou Florence et Pise en escale à Livourne ?",
@@ -139,6 +159,10 @@ export const guides = [
   {
     category: "montgolfiere",
     slug: "blois",
+    getYourGuide: {
+      url: "https://www.getyourguide.fr/cheverny-l200482/vol-en-montgolfiere-au-dessus-de-la-vallee-de-la-loire-et-de-ses-chateaux-t1402435/?partner_id=MCOBRYB&utm_medium=online_publisher",
+      note: "Autre départ à Chaumont-sur-Loire."
+    },
     country: "France",
     place: "Blois",
     title: "Vol en montgolfière près de Blois et visite de Chambord",

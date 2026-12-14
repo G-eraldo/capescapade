@@ -17,8 +17,16 @@ const viator = computed(() => props.item.viator)
         target="_blank" class="action mt-4 w-full text-center px-3">
         Voir l’offre sur Viator <ArrowUpRight :size="18" aria-hidden="true" />
       </a>
-      <p v-if="viator.affiliateUrl" class="mt-3 text-[13px] leading-relaxed text-stoneblue">
-        <strong>Lien affilié.</strong> Cap Escapade peut recevoir une commission si vous réservez par ce lien.
+      <template v-if="item.getYourGuide">
+        <p class="mt-4 text-sm text-stoneblue">{{ item.getYourGuide.note }}</p>
+        <a :id="'affiliate-getyourguide-' + item.slug" :href="item.getYourGuide.url"
+          rel="sponsored noopener" target="_blank"
+          class="pill mt-2 w-full justify-center text-center py-3 px-2 text-sm font-semibold hover:bg-paper">
+          Comparer sur GetYourGuide <ArrowUpRight :size="16" aria-hidden="true" />
+        </a>
+      </template>
+      <p v-if="viator.affiliateUrl || item.getYourGuide" class="mt-3 text-[13px] leading-relaxed text-stoneblue">
+        <strong>{{ viator.affiliateUrl && item.getYourGuide ? "Liens affiliés" : "Lien affilié" }}.</strong> Cap Escapade peut recevoir une commission si vous réservez.
       </p>
     </section>
     <section class="border-t border-rule bg-paper rounded-b-2xl p-5 lg:p-6">

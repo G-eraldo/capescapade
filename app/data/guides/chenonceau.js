@@ -27,6 +27,11 @@ export default {
       'La fiche Viator consultée indique un remboursement intégral pour une annulation au moins 24 heures avant le début de l’activité, en heure locale. Si l’organisateur doit annuler lui-même, consultez la clause dédiée à la météo. Le délai de 24 heures concerne votre propre décision.',
       'Pour offrir ce vol, notez sur la carte le nombre de places, les jours autorisés et la date limite de validité. Deux billets standards permettent de monter ensemble en nacelle partagée. Si vous souhaitez être seuls avec le pilote, demandez un devis de privatisation avant d’acheter.']
   ],
+  ticket: {
+    after: 3,
+    label: 'Billet pour le château de Chenonceau',
+    url: 'https://www.getyourguide.fr/chateaux-de-la-loire-l7956/billet-d-entree-au-chateau-de-chenonceau-t176736/?partner_id=MCOBRYB&utm_medium=online_publisher'
+  },
   relatedTip: {
     after: 3,
     slug: 'blois',
