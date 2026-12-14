@@ -56,3 +56,9 @@ Après publication, lancer `node tests/production.js https://capescapade.fr` pui
 - [x] Vérifier les dates et les horaires publiés par RFI.
 - [x] Afficher dans le guide de La Spezia les seules interruptions en cours ou à venir.
 - [x] Simuler les trois échéances à l’heure italienne à 320 et 1 440 px et intégrer le contrôle de l’alerte au test de production.
+
+## Visibilité dans les moteurs de réponse
+
+- [x] Contrôler l’accès public, le HTML et les sources des six guides.
+- [x] Rendre les réponses et leurs références faciles à retrouver et à citer, avec des métadonnées cohérentes.
+- [x] Tester le rendu et intégrer les vérifications du sitemap, des sources et de llms.txt au contrôle du déploiement.

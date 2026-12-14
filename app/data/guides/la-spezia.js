@@ -1,5 +1,4 @@
 export default {
-  updated: '2026-12-14',
   notice: {
     title: 'Travaux sur la ligne des Cinque Terre',
     detail: 'Aux dates indiquées, RFI suspend les trains entre La Spezia Centrale et Corniglia du vendredi à 22 h 30 au lundi à 6 h 30, heure italienne.',
@@ -15,14 +14,15 @@ export default {
     ]
   },
   table: {
-    title: 'Deux villages ou davantage, quel billet de train choisir ?',
+    includeOffer: false,
+    title: 'La Cinque Terre Train Card vaut-elle le coup pour deux villages ?',
     head: ['Plein tarif adulte', '3 trajets', 'Carte 1 jour'],
     rows: [
       ['Tranche A, 5 € le trajet', '15 €', '22 €'],
       ['Tranche B, 8 € le trajet', '24 €', '29,50 €'],
       ['Tranche C, 10 € le trajet', '30 €', '35 €']
     ],
-    note: 'Exemple historique du 14 mars au 1er novembre 2026, hors autres services du parc. Consultez le calendrier de votre escale avant d’utiliser ces montants. Ils ne constituent pas une grille pour la saison suivante.'
+    note: 'Du 14 mars au 1er novembre 2026, trois billets coûtaient de 5 à 7 € de moins par adulte que la carte, pour le train seul. Ces tarifs historiques ne permettent pas de chiffrer une escale en 2027.'
   },
   sections: [
     ['Du terminal de croisière à La Spezia Centrale',
@@ -50,7 +50,8 @@ export default {
     label: 'budget du train pour Rome'
   },
   sources: [
-    ['Parc national des Cinque Terre · cartes, périodes et tarifs', 'https://www.parconazionale5terre.it/Fpage.php?id=396'],
-    ['Trenitalia · liaisons et billets pour les Cinque Terre', 'https://www.trenitalia.com/it/regionale/collegamenti-regionale/cinque-terre-in-treno.html']
+    ['Parc national des Cinque Terre · cartes, périodes et tarifs', 'https://www.parconazionale5terre.it/Fpage.php?id=396', 'Parc national des Cinque Terre'],
+    ['Trenitalia · liaisons et billets pour les Cinque Terre', 'https://www.trenitalia.com/it/regionale/collegamenti-regionale/cinque-terre-in-treno.html', 'Trenitalia'],
+    ['Shore Experience · tarifs des excursions au départ de La Spezia', 'https://www.shore-experience.com/fr/la-spezia/']
   ]
 }

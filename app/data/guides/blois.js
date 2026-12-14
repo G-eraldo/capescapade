@@ -1,11 +1,10 @@
 export default {
-  updated: '2026-12-13',
   table: {
-    title: 'Quel prix pour un vol près de Blois ?',
+    title: 'Quel prix pour un vol en montgolfière près de Blois ?',
     head: ['Aérocom, vol classique', 'Par adulte', 'Pour deux'],
     rows: [
       ['Tarif habituel', '209 €', '418 €'],
-      ['Offre de Noël observée', '159 €', '318 €'],
+      ['Offre de Noël 2026 relevée', '159 €', '318 €'],
       ['Prolongation éventuelle', '+ 50 €', '+ 100 €']
     ],
     note: 'Le calculateur utilise le prix habituel. Les billets de l’offre de Noël relevée sont valables du 15 mars au 31 octobre 2027. La prolongation d’un an est facturée par billet selon les conditions du prestataire.'

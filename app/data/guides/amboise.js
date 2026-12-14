@@ -1,7 +1,6 @@
 export default {
-  updated: '2026-12-13',
   table: {
-    title: 'Quel budget prévoir à Amboise ?',
+    title: 'Combien coûte un vol en montgolfière à deux à Amboise ?',
     head: ['Formule Manawa', 'Calcul', 'Total'],
     rows: [
       ['Deux places partagées', '2 × 250 €', '500 €'],

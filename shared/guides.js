@@ -15,6 +15,8 @@ export const guides = [
   {
     category: "montgolfiere",
     slug: "amboise",
+    published: "2026-12-13",
+    updated: "2026-12-14",
     getYourGuide: {
       url: "https://www.getyourguide.fr/amboise-l99999/vol-en-montgolfiere-a-amboise-au-coucher-du-soleil-au-dessus-de-la-vallee-de-la-loire-t602346/?partner_id=MCOBRYB&utm_medium=online_publisher",
       note: "Vol au coucher du soleil sur la Loire."
@@ -30,7 +32,7 @@ export const guides = [
     offer: "Vol en nacelle partagée",
     partner: "Manawa",
     url: "https://www.manawa.com/fr-FR/activite/france/tours/montgolfiere/vol-en-montgolfiere-a-amboise-en-touraine/5224",
-    summary: "Pour deux adultes à Amboise, comptez 500 € en nacelle partagée ou 949 € au tarif de départ pour un vol privé. Dans les deux cas, réservez trois heures pour passer environ une heure en vol.",
+    summary: "À Amboise, deux places en montgolfière coûtent 500 € au tarif de départ de Manawa. Une nacelle privée commence à 949 € par groupe, soit 449 € de plus pour un couple. Dans les deux cas, prévoyez trois heures sur place pour environ une heure de vol.",
     tip: "Sur la fiche Manawa, l’encadré spécifique au vol et la mention générale sur la météo diffèrent. Demandez les conditions de report par écrit si vous ne pouvez venir qu’une fois.",
     seoTitle: "Montgolfière à Amboise, prix pour deux et vol privé",
     description: "À Amboise, deux places en montgolfière reviennent à 500 € au tarif relevé. Comparez avec un vol privé, les points de départ et les reports météo.",
@@ -44,6 +46,8 @@ export const guides = [
   {
     category: "escales-croisiere",
     slug: "la-spezia",
+    published: "2026-12-13",
+    updated: "2026-12-14",
     getYourGuide: {
       url: "https://www.getyourguide.fr/la-spezia-l1348/cinque-terre-en-train-depuis-la-spezia-t565596/?partner_id=MCOBRYB&utm_medium=online_publisher",
       note: "Départ de la gare ou du terminal selon la formule."
@@ -59,7 +63,7 @@ export const guides = [
     offer: "Excursion accompagnée en train",
     partner: "Shore Experience",
     url: "https://www.shore-experience.com/fr/cinque-terre-en-train-de-la-spezia/",
-    summary: "En escale à La Spezia, deux villages suffisent pour une première visite des Cinque Terre en train. Partez vers Vernazza et revenez par Manarola. Vous aurez trois trajets à chiffrer avant d’acheter un forfait.",
+    summary: "Pour visiter les Cinque Terre en escale à La Spezia, commencez par Vernazza puis revenez par Manarola. Ce parcours demande trois trajets en train par personne. Comparez leur prix au forfait du jour et vérifiez les deux derniers retours compatibles avec votre bateau avant de partir.",
     tip: "Notez deux trains qui vous permettent de rentrer à temps puis visez le premier. Si le départ du navire change, supprimez un village avant de réduire votre marge de retour.",
     seoTitle: "Escale à La Spezia, visiter les Cinque Terre en train",
     description: "Depuis le port de La Spezia, préparez un itinéraire en train vers Vernazza et Manarola. Comparez billets, Train Card et excursion avec accompagnateur.",
@@ -73,6 +77,8 @@ export const guides = [
   {
     category: "escales-croisiere",
     slug: "civitavecchia",
+    published: "2026-12-13",
+    updated: "2026-12-14",
     getYourGuide: {
       url: "https://www.getyourguide.fr/rome-l33/rome-a-votre-rythme-bus-de-civitavecchia-t51183/?partner_id=MCOBRYB&utm_medium=online_publisher",
       note: "Bus aller-retour et visite libre de Rome."
@@ -88,7 +94,7 @@ export const guides = [
     offer: "Navette aller-retour vers Rome",
     partner: "Civitatours",
     url: "https://www.civitatours.fr/produit/transferts/rome-en-liberte/",
-    summary: "Pour rejoindre Rome depuis Civitavecchia, le car direct simplifie les correspondances. Le train vous laisse choisir votre gare. À deux, ajoutez 24 € de bus portuaire si vous prenez la liaison directe entre le bateau et la gare dans les deux sens.",
+    summary: "Pour deux adultes en escale à Civitavecchia, l’aller-retour à Rome coûte environ 44 € en train jusqu’à Termini, bus portuaire compris, contre 60 € en car avec Civitatours. D’après les tarifs indicatifs de Port Mobility, le train laisse donc 16 € à deux pour vos déplacements dans Rome avant d’atteindre le prix du car.",
     tip: "Le retour du car indiqué à Largo della Pace laisse encore le trajet jusqu’au navire. Utilisez l’heure limite de remontée à bord donnée par la compagnie pour juger si la sortie convient.",
     seoTitle: "Civitavecchia à Rome en escale, train ou navette ?",
     description: "Rejoindre Rome depuis le port de Civitavecchia en train ou en car. Comparez les frais de navette, les gares et la marge de retour au navire.",
@@ -102,6 +108,8 @@ export const guides = [
   {
     category: "montgolfiere",
     slug: "chenonceau",
+    published: "2026-12-13",
+    updated: "2026-12-14",
     getYourGuide: {
       url: "https://www.getyourguide.fr/saint-georges-sur-cher-l199879/vol-en-montgolfiere-au-dessus-du-chateau-de-chenonceau-t606717/?partner_id=MCOBRYB&utm_medium=online_publisher",
       note: "Vol au départ de Saint-Georges-sur-Cher."
@@ -116,7 +124,7 @@ export const guides = [
     price: 229,
     offer: "Vol en nacelle partagée",
     partner: "Viator",
-    summary: "Deux billets à 229 € représentent 458 € pour une nacelle partagée près de Chenonceau. Pour choisir une formule, regardez aussi les jours où vous pouvez voler et ce que devient votre argent si vous devez revenir.",
+    summary: "Près de Chenonceau, deux places en montgolfière reviennent à 458 € au tarif de départ relevé sur Viator. Pour un samedi, la promotion de Loire et Montgolfière à 438 € pour deux passe à 488 € avec l’option de remboursement. Vérifiez les conditions de cette option avant de comparer les billets.",
     tip: "Enregistrez deux adresses différentes sur votre téléphone. Le vol présenté commence à Saint-Georges-sur-Cher. L’entrée du château est à Chenonceaux.",
     seoTitle: "Montgolfière à Chenonceau pour deux, prix et départ",
     description: "Combien coûte un vol en montgolfière à Chenonceau pour deux ? Comparez les billets, le rendez-vous à Saint-Georges-sur-Cher et la visite du château.",
@@ -130,6 +138,8 @@ export const guides = [
   {
     category: "escales-croisiere",
     slug: "livourne",
+    published: "2026-12-13",
+    updated: "2026-12-14",
     getYourGuide: {
       url: "https://www.getyourguide.fr/livourne-l427/excursion-a-livourne-florence-la-tour-de-pise-et-l-accademia-t80967/?partner_id=MCOBRYB&utm_medium=online_publisher",
       note: "Florence et Pise, entrées selon la formule."
@@ -145,7 +155,7 @@ export const guides = [
     offer: "Aller-retour en car, Florence et Pise",
     partner: "Civitatours",
     url: "https://www.civitatours.fr/produit/transferts-toscane/bus-livourne-florence-pise/",
-    summary: "Depuis Livourne, choisissez Pise seule si vous voulez visiter les monuments à votre rythme. Pour 10 € de plus par adulte, le circuit combiné ajoute Florence mais ne prévoit qu’une heure à Pise.",
+    summary: "Depuis Livourne, Civitatours annonce 60 € pour deux adultes vers Pise et 80 € pour le circuit Florence et Pise. En ajoutant Florence, vous passez de 2 h 30 à 1 h d’arrêt à Pise, marche comprise. Si vous voulez monter dans la tour, privilégiez Pise seule.",
     tip: "À Livourne, le car part de la via Claudio Cogorano. Vérifiez où vous dépose la navette du bateau et comment rejoindre le quai après l’excursion.",
     seoTitle: "Escale à Livourne, Pise seule ou avec Florence ?",
     description: "Comparez les excursions vers Pise et Florence depuis Livourne. Horaires de car, marche jusqu’à la tour de Pise et tarif pour deux adultes ou une famille.",
@@ -159,6 +169,8 @@ export const guides = [
   {
     category: "montgolfiere",
     slug: "blois",
+    published: "2026-12-13",
+    updated: "2026-12-14",
     getYourGuide: {
       url: "https://www.getyourguide.fr/cheverny-l200482/vol-en-montgolfiere-au-dessus-de-la-vallee-de-la-loire-et-de-ses-chateaux-t1402435/?partner_id=MCOBRYB&utm_medium=online_publisher",
       note: "Autre départ à Chaumont-sur-Loire."
@@ -174,7 +186,7 @@ export const guides = [
     offer: "Vol classique, tarif habituel",
     partner: "Aérocom",
     url: "https://www.aerocom.fr/vol-classique/",
-    summary: "Pour un vol en montgolfière près de Blois, Aérocom annonce trois heures sur place, dont une en vol. À deux, le tarif classique de référence donne un budget de 418 € hors promotion.",
+    summary: "Près de Blois, deux places en montgolfière reviennent à 418 € au tarif habituel d’Aérocom. Pour combiner le vol avec Chambord, comptez trois heures pour la sortie en ballon et environ deux heures pour le château, hors trajets. Le vent détermine si vous pourrez voir le domaine depuis la nacelle.",
     tip: "Si Chambord est la raison du voyage, réservez du temps au sol pour le visiter. Le pilote choisit le terrain en fonction du vent, et aucun trajet en ballon ne garantit la vue sur le château.",
     seoTitle: "Montgolfière à Blois, prix et journée à Chambord",
     description: "Préparez un vol en montgolfière près de Blois. Prix pour deux, saison des vols, durée et itinéraires pour associer le ballon à une visite de Chambord.",

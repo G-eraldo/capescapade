@@ -7,6 +7,7 @@ if (!Object.hasOwn(categories, slug)) throw createError({ statusCode: 404 })
 const category = categories[slug]
 const items = guides.filter(g => g.category === slug)
 const balloon = slug === 'montgolfiere'
+const budgets = items.map(item => item.price * 2)
 const choices = balloon ? {
   amboise: 'Vous hésitez entre deux places et une nacelle privée ? Comparez le supplément et la prise en charge à l’hôtel.',
   chenonceau: 'Pour un cadeau à utiliser le week-end, vérifiez les jours autorisés et le coût de l’option de remboursement.',
@@ -34,10 +35,10 @@ useSeoMeta({ title, description: category.text, ogTitle: title, ogDescription: c
     <h2 class="sr-only">{{ balloon ? 'Les trois lieux de rendez-vous' : 'Les trois ports de départ' }}</h2>
     <GuideList class="mt-10" :items="items" />
     <section class="mt-14 pt-10 border-t border-rule" aria-labelledby="compare">
-      <h2 id="compare" class="section-title">{{ balloon ? 'Où voler pour une première sortie à deux ?' : 'Quelle excursion choisir depuis votre port ?' }}</h2>
+      <h2 id="compare" class="section-title">{{ balloon ? 'Combien coûte un vol en montgolfière pour deux dans le Val de Loire ?' : 'Quelle excursion choisir depuis votre port ?' }}</h2>
       <p class="mt-4 max-w-3xl leading-relaxed text-stoneblue">
         {{ balloon
-          ? 'Les montants ci-dessous correspondent à deux places en nacelle partagée, hors trajet et promotions. Le vent détermine le parcours. Choisissez une base qui vous plaît aussi au sol.'
+          ? 'Dans les trois offres comparées par Cap Escapade, deux places en nacelle partagée coûtent entre ' + euros(Math.min(...budgets)) + ' et ' + euros(Math.max(...budgets)) + ', hors trajet et promotions ponctuelles. Ce sont des tarifs de référence pour le vol seul. Chaque guide précise le prestataire, la date du relevé et les conditions du billet.'
           : 'Chaque budget correspond à deux adultes pour la formule indiquée, hors repas, visites et transferts supplémentaires. Le temps de visite dépend de votre heure limite de retour à bord.' }}
       </p>
       <dl class="mt-7 border-y border-rule divide-y divide-rule">
@@ -57,11 +58,7 @@ useSeoMeta({ title, description: category.text, ogTitle: title, ogDescription: c
         <p class="mt-4">Si vous dormez sur place, un départ à l’aube libère l’après-midi pour un château. Gardez une marge entre l’heure de retour annoncée et votre billet de visite. L’atterrissage peut se faire loin du terrain d’envol.</p>
         <p class="mt-4">Si vous arrivez le jour même, un vol du soir peut mieux convenir. Demandez à l’équipe l’heure et le lieu de rendez-vous avant de réserver le train du retour. Pour un séjour court, faites préciser les conditions de report si la météo impose de rester au sol.</p>
       </template>
-      <template v-else>
-        <h2 class="text-3xl">À quelle heure quitter la ville ?</h2>
-        <p class="mt-4">Partez de l’heure de remontée à bord indiquée par votre compagnie. Retirez le trajet du terminal au navire, votre marge pour les imprévus, puis la durée du retour en train ou en car.</p>
-        <p class="mt-4">Pour une remontée à bord à 18 h, avec 30 minutes de navette, 45 minutes de marge et 1 h 15 de train, le dernier départ compatible serait à 15 h 30. Visez le train précédent et comptez aussi le trajet à pied jusqu’à la gare. Remplacez ces durées par les horaires de votre escale.</p>
-      </template>
+      <ReturnPlanner v-else />
     </section>
   </section>
 </template>

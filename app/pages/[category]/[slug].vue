@@ -8,18 +8,23 @@ const item = guides.find(g => g.slug === route.params.slug && g.category === rou
 if (!item) throw createError({ statusCode: 404 })
 
 const loadArticle = import.meta.glob('../../data/guides/*.js', { import: 'default' })
-const { updated, table, sections, sources, relatedTip, ticket, notice } = await loadArticle['../../data/guides/' + item.slug + '.js']()
+const { table, sections, sources, relatedTip, ticket, notice } = await loadArticle['../../data/guides/' + item.slug + '.js']()
+const { published, updated } = item
+// Le troisième champ désigne une référence à afficher aussi sous le comparatif.
+const references = [[item.partner + ' · ' + item.offer, item.url, table.includeOffer === false ? null : item.partner], ...sources]
+const tableSources = references.filter(([, , label]) => label)
 const category = categories[item.category]
 const title = item.seoTitle + ' – Cap Escapade'
 const related = guides.filter(g => g.category === item.category && g.slug !== item.slug)
 const linkedGuide = related.find(g => g.slug === relatedTip?.slug)
 const image = '/images/' + item.image + '.webp'
-const updateLabel = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(updated))
-useSiteGraph({ path: item.path, name: item.title, description: item.description, guide: item, category, updated })
+const dateFormat = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' })
+const updateLabel = dateFormat.format(new Date(updated))
+useSiteGraph({ path: item.path, name: item.title, description: item.description, guide: item, category, references })
 useSeoMeta({
   title, description: item.description, author: 'Cap Escapade',
   ogTitle: item.title, ogType: 'article', ogImage: 'https://capescapade.fr' + image,
-  ogImageAlt: item.alt, ogDescription: item.description, articleModifiedTime: updated
+  ogImageAlt: item.alt, ogDescription: item.description, articlePublishedTime: published, articleModifiedTime: updated
 })
 </script>
 
@@ -48,7 +53,10 @@ useSeoMeta({
         class="w-full aspect-[1.4] sm:aspect-[2.3] lg:aspect-[2.55] object-cover object-[center_18%] rounded-2xl">
       <div class="grid md:grid-cols-[minmax(0,1fr)_minmax(290px,32%)] mt-8 lg:mt-11 gap-x-9 xl:gap-x-18 items-start">
         <div>
-          <p class="text-stoneblue text-sm mb-4">Par <NuxtLink to="/a-propos" class="subtle-link">Cap Escapade</NuxtLink> · Mis à jour le <time :datetime="updated">{{ updateLabel }}</time></p>
+          <p class="text-stoneblue text-sm leading-relaxed mb-4">Par <NuxtLink to="/a-propos" class="subtle-link" rel="author">Cap Escapade</NuxtLink>
+            · Publié le <time :datetime="published">{{ dateFormat.format(new Date(published)) }}</time>
+            <template v-if="published !== updated"> · Mis à jour le <time :datetime="updated">{{ updateLabel }}</time></template>
+          </p>
           <p class="font-serif text-[1.32rem] leading-relaxed">{{ item.summary }}</p>
           <GuideNotice v-if="notice" :notice="notice" />
           <details class="my-6 border-y border-rule py-4">
@@ -79,10 +87,18 @@ useSeoMeta({
               </table>
             </div>
             <p class="text-sm mt-3 text-stoneblue leading-relaxed">{{ table.note }}</p>
+            <p class="text-sm mt-3 text-stoneblue leading-relaxed">
+              <span class="font-medium">Sources du comparatif</span>
+              <template v-for="[, href, label] in tableSources" :key="href">
+                · <a class="subtle-link" :href="href" target="_blank" rel="noopener">{{ label }}</a>
+              </template>
+            </p>
           </section>
           <div class="bg-[#f9efe6] p-5 sm:p-6 rounded-xl mt-7">
             <h2 class="flex gap-2 items-center text-xl mb-2 font-semibold"><Compass :size="19" class="text-rust" /> Notre conseil</h2>
             <p class="leading-relaxed">{{ item.tip }}</p>
+            <NuxtLink v-if="item.category === 'escales-croisiere'" to="/escales-croisiere#heure-retour" class="inline-block mt-3 subtle-link font-medium">Calculer mon heure de retour au navire</NuxtLink>
+            <NuxtLink v-else to="/montgolfiere#compare" class="inline-block mt-3 subtle-link font-medium">Comparer les trois vols pour deux dans le Val de Loire</NuxtLink>
           </div>
           <section v-for="([heading, ...paragraphs], i) in sections" :id="'conseil-' + (i + 1)" :key="heading" class="mt-10 scroll-mt-6">
             <h2 class="text-[1.7rem] leading-tight mb-3">{{ heading }}</h2>
@@ -101,7 +117,7 @@ useSeoMeta({
           <section id="sources" class="border-t border-rule mt-10 pt-6 flex flex-col gap-3 items-start scroll-mt-6">
             <h2 class="text-2xl">Sources et tarifs</h2>
             <p class="text-sm text-stoneblue">Informations consultées le {{ updateLabel }}. Les prix et horaires peuvent changer. Vérifiez les conditions de votre date avant de réserver.</p>
-            <a v-for="[label, href] in [[item.partner + ' · ' + item.offer, item.url], ...sources]" :key="href"
+            <a v-for="[label, href] in references" :key="href"
               class="subtle-link flex items-center gap-1 text-sm" :href="href" target="_blank" rel="noopener">
               {{ label }} <ArrowUpRight :size="15" aria-hidden="true" />
             </a>

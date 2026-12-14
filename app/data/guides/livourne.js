@@ -1,7 +1,6 @@
 export default {
-  updated: '2026-12-13',
   table: {
-    title: 'Pise seule ou Florence et Pise en car ?',
+    title: 'Pise seule ou Florence et Pise en car depuis Livourne ?',
     head: ['Civitatours', 'Pise seule', 'Les deux villes'],
     rows: [
       ['Un adulte', '30 €', '40 €'],
@@ -36,6 +35,6 @@ export default {
     label: 'deux villages des Cinque Terre en train'
   },
   sources: [
-    ['Civitatours · horaires et tarifs de Pise seule', 'https://www.civitatours.fr/produit/transferts-toscane/bus-pise/']
+    ['Civitatours · horaires et tarifs de Pise seule', 'https://www.civitatours.fr/produit/transferts-toscane/bus-pise/', 'Civitatours (Pise seule)']
   ]
 }

@@ -47,13 +47,19 @@ test('Les articles, fils d’Ariane et rubriques décrivent le catalogue affich�
     const page = buildGraph({ path: '/' + slug, name: category.title, description: category.text, items, category })['@graph'].find(n => n['@type'] === 'CollectionPage')
     assert.deepEqual(page.mainEntity.itemListElement.map(i => new URL(i.url).pathname), items.map(i => i.path))
     for (const guide of items) {
-      const { default: { updated } } = await import('../app/data/guides/' + guide.slug + '.js')
-      const nodes = buildGraph({ path: guide.path, name: guide.title, description: guide.description, guide, category, updated })['@graph']
+      const { default: { sources } } = await import('../app/data/guides/' + guide.slug + '.js')
+      const nodes = buildGraph({ path: guide.path, name: guide.title, description: guide.description, guide, category, references: sources })['@graph']
       const article = nodes.find(n => n['@type'] === 'Article')
       const webPage = nodes.find(n => n['@id'] === article.mainEntityOfPage['@id'])
       assert.equal(article.headline, guide.title)
       assert.equal(article.url, webPage.url)
-      assert.equal(article.dateModified, new Date(updated).toISOString().slice(0, 10))
+      assert.equal(article.dateModified, new Date(guide.updated).toISOString().slice(0, 10))
+      assert.equal(article.datePublished, new Date(guide.published).toISOString().slice(0, 10))
+      assert.ok(article.datePublished <= article.dateModified)
+      assert.equal(article.abstract, guide.summary)
+      assert.equal(article.contentLocation.name, guide.place)
+      assert.equal(nodes.find(n => n['@id'] === article.author['@id']).name, 'Cap Escapade')
+      assert.deepEqual(article.citation.map(c => c.url), sources.map(s => s[1]))
       assert.equal(webPage.mainEntity['@id'], article['@id'])
       assert.deepEqual(webPage.breadcrumb.itemListElement.map(b => b.name), ['Accueil', category.label, guide.place])
     }

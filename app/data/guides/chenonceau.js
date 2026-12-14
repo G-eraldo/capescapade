@@ -1,7 +1,6 @@
 export default {
-  updated: '2026-12-13',
   table: {
-    title: 'Trois façons de réserver pour deux',
+    title: 'Combien coûte un vol à deux près de Chenonceau ?',
     head: ['Offre observée', 'Par adulte', 'Pour deux'],
     rows: [
       ['Viator, nacelle partagée', '229 €', '458 €'],
@@ -39,7 +38,7 @@ export default {
     label: 'un vol au départ de la région de Blois'
   },
   sources: [
-    ['Loire et Montgolfière · jours de validité, promotions et options', 'https://www.loire-et-montgolfiere.com/fr/tarifs/'],
+    ['Loire et Montgolfière · jours de validité, promotions et options', 'https://www.loire-et-montgolfiere.com/fr/tarifs/', 'Loire et Montgolfière'],
     ['Château de Chenonceau · accès et créneaux de visite', 'https://www.chenonceau.com/infos-pratiques/']
   ]
 }

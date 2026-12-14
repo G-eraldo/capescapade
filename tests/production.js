@@ -24,7 +24,13 @@ async function check(path, status = 200) {
 
 const xml = (await check('/sitemap.xml')).body
 assert.deepEqual([...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]).sort(), paths.map(p => publicOrigin + p).sort())
-assert.ok((await check('/robots.txt')).body.includes(publicOrigin + '/sitemap.xml'))
+const robots = (await check('/robots.txt')).body
+assert.ok(robots.includes(publicOrigin + '/sitemap.xml'))
+assert.match(robots, /User-agent: \*\s+Allow: \/\s/)
+const index = (await check('/llms.txt')).body
+assert.match(index, /^# Cap Escapade/)
+assert.deepEqual([...index.matchAll(/\]\((https:[^)]+)\)/g)].map(m => m[1]).sort(), paths.map(p => publicOrigin + p).sort())
+assert.doesNotMatch(index, /partner_id=|pid=|utm_/)
 for (const path of [...paths, ...privatePaths]) {
   const { body, policy } = await check(path)
   assert.equal((body.match(/<h1[ >]/g) || []).length, 1, path)
@@ -51,6 +57,7 @@ for (const path of [...paths, ...privatePaths]) {
   assert.equal(page.url, publicOrigin + path)
   const category = path.slice(1)
   if (Object.hasOwn(categories, category)) {
+    if (category === 'escales-croisiere') assert.ok(body.includes('id="heure-retour"') && body.includes('15 h 30'))
     const comparison = body.match(/<dl[^>]*>([\s\S]*?)<\/dl>/)?.[1]
     for (const item of guides.filter(g => g.category === category)) {
       assert.ok(comparison?.includes('href="' + item.path + '"') && comparison.includes(item.partner), path)
@@ -61,6 +68,15 @@ for (const path of [...paths, ...privatePaths]) {
     const article = graph.find(n => n['@type'] === 'Article')
     assert.equal(article.headline, guide.title, path)
     assert.equal(article.description, guide.description, path)
+    assert.ok(xml.includes('<loc>' + article.url + '</loc><lastmod>' + guide.updated + '</lastmod>'), path)
+    assert.equal(article.abstract, guide.summary)
+    assert.ok(body.includes(guide.summary) && body.includes('Sources du comparatif'), path)
+    assert.ok(body.includes('datetime="' + article.datePublished + '"'), path)
+    assert.ok(article.citation.length >= 2 && article.citation.some(c => c.url === guide.url), path)
+    for (const citation of article.citation) {
+      assert.ok(body.includes('href="' + citation.url.replaceAll('&', '&amp;') + '"'), path)
+      assert.doesNotMatch(citation.url, /partner_id=|pid=|utm_/)
+    }
     assert.equal(page.breadcrumb.itemListElement.at(-1).item, page.url)
     assert.ok(body.includes('datetime="' + article.dateModified + '"') && body.includes('<table'), path)
     const { default: { sections, relatedTip, ticket, notice } } = await import('../app/data/guides/' + guide.slug + '.js')

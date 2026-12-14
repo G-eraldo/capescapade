@@ -1,7 +1,6 @@
 export default {
-  updated: '2026-12-13',
   table: {
-    title: 'Quel budget du bateau à Rome et retour ?',
+    title: 'Quel budget prévoir du port de Civitavecchia à Rome et retour ?',
     head: ['Trajet aller-retour', 'Un adulte', 'Deux adultes'],
     rows: [
       ['Bus direct pour la gare + train vers San Pietro', '21,20 €', '42,40 €'],
@@ -34,7 +33,7 @@ export default {
     label: 'horaires de retour de Pise et Florence'
   },
   sources: [
-    ['Port Mobility · gare de Civitavecchia, bus et billets de train', 'https://civitavecchia.portmobility.it/en/civitavecchia-train-station'],
+    ['Port Mobility · gare de Civitavecchia, bus et billets de train', 'https://civitavecchia.portmobility.it/en/civitavecchia-train-station', 'Port Mobility'],
     ['Port Mobility · accès au Vatican depuis Roma San Pietro', 'https://civitavecchia.portmobility.it/en/roma-san-pietro-train-station'],
     ['Trenitalia · vérifier la date, les arrêts et le prix du train', 'https://www.trenitalia.com/']
   ]

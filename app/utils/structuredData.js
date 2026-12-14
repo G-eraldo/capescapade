@@ -5,7 +5,8 @@ const publisher = {
 }
 const editorial = {
   '@type': 'Organization', '@id': origin + '/#redaction',
-  name: 'Cap Escapade', url: origin + '/a-propos'
+  name: 'Cap Escapade', url: origin + '/a-propos',
+  parentOrganization: { '@id': publisher['@id'] }
 }
 
 function breadcrumb(steps) {
@@ -17,18 +18,20 @@ function breadcrumb(steps) {
   }
 }
 
-export function buildGraph({ path, name, description, items, guide, category, updated }) {
+export function buildGraph({ path, name, description, items, guide, category, references = [] }) {
   const url = origin + path
   const site = {
     '@type': 'WebSite', '@id': origin + '/#website', url: origin + '/',
-    name: 'Cap Escapade', inLanguage: 'fr-FR', publisher: { '@id': publisher['@id'] }
+    name: 'Cap Escapade', inLanguage: 'fr-FR', publisher: { '@id': publisher['@id'] },
+    creator: { '@id': editorial['@id'] }
   }
   const page = {
     '@type': items ? 'CollectionPage' : path === '/a-propos' ? 'AboutPage' : 'WebPage',
     '@id': url + '#page', name, url, description, inLanguage: 'fr-FR',
     isPartOf: { '@id': site['@id'] }
   }
-  const graph = [publisher, site, page]
+  const graph = [publisher, editorial, site, page]
+  if (path === '/a-propos') page.mainEntity = { '@id': editorial['@id'] }
   if (items) {
     page.mainEntity = {
       '@type': 'ItemList', numberOfItems: items.length,
@@ -47,8 +50,11 @@ export function buildGraph({ path, name, description, items, guide, category, up
       '@type': 'Article', '@id': url + '#article', url, headline: guide.title,
       description, inLanguage: 'fr-FR', articleSection: category.label,
       image: origin + '/images/' + guide.image + '.webp',
-      author: editorial, publisher: { '@id': publisher['@id'] },
-      dateModified: updated, mainEntityOfPage: { '@id': page['@id'] }
+      author: { '@id': editorial['@id'] }, publisher: { '@id': publisher['@id'] },
+      abstract: guide.summary, isAccessibleForFree: true,
+      contentLocation: { '@type': 'Place', name: guide.place, containedInPlace: { '@type': 'Country', name: guide.country } },
+      citation: references.map(([name, url]) => ({ '@type': 'WebPage', name, url })),
+      datePublished: guide.published, dateModified: guide.updated, mainEntityOfPage: { '@id': page['@id'] }
     }
     page.mainEntity = { '@id': article['@id'] }
     graph.push(article)
