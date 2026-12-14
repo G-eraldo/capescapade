@@ -1,5 +1,19 @@
 export default {
-  updated: '2026-12-13',
+  updated: '2026-12-14',
+  notice: {
+    title: 'Travaux sur la ligne des Cinque Terre',
+    detail: 'Aux dates indiquées, RFI suspend les trains entre La Spezia Centrale et Corniglia du vendredi à 22 h 30 au lundi à 6 h 30, heure italienne.',
+    periods: [
+      { label: '19 et 20 décembre 2026', until: '2026-12-21T06:30:00+01:00' },
+      { label: '9 et 10 janvier 2027', until: '2027-01-11T06:30:00+01:00' },
+      { label: '6 et 7 février 2027', until: '2027-02-08T06:30:00+01:00' }
+    ],
+    advice: 'Vous ne pourrez donc pas suivre en train l’itinéraire par Vernazza et Manarola. Vérifiez l’aller et le retour sur Trenitalia avant de réserver. Si les correspondances vous laissent trop peu de temps pour rejoindre le navire, restez à La Spezia.',
+    links: [
+      ['Calendrier des travaux de RFI', 'https://www.rfi.it/it/news-e-media/comunicati-stampa-e-news/2026/11/9/rfi---cinque-terre--proseguono-gli-interventi-nelle-stazioni-fer.html'],
+      ['Horaires Trenitalia', 'https://www.trenitalia.com/']
+    ]
+  },
   table: {
     title: 'Deux villages ou davantage, quel billet de train choisir ?',
     head: ['Plein tarif adulte', '3 trajets', 'Carte 1 jour'],

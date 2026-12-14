@@ -63,7 +63,13 @@ for (const path of [...paths, ...privatePaths]) {
     assert.equal(article.description, guide.description, path)
     assert.equal(page.breadcrumb.itemListElement.at(-1).item, page.url)
     assert.ok(body.includes('datetime="' + article.dateModified + '"') && body.includes('<table'), path)
-    const { default: { sections, relatedTip, ticket } } = await import('../app/data/guides/' + guide.slug + '.js')
+    const { default: { sections, relatedTip, ticket, notice } } = await import('../app/data/guides/' + guide.slug + '.js')
+    const visibleNotice = body.match(/<section [^>]*aria-labelledby="guide-notice"[^>]*>([\s\S]*?)<\/section>/)?.[1]
+    const remaining = notice?.periods.filter(period => Date.parse(period.until) > Date.now()) || []
+    assert.equal(Boolean(visibleNotice), remaining.length > 0, path)
+    for (const period of notice?.periods || []) {
+      assert.equal(Boolean(visibleNotice?.includes(period.label)), remaining.includes(period), period.label)
+    }
     for (const [heading, ...paragraphs] of sections) {
       for (const part of [heading, ...paragraphs]) assert.ok(body.includes(part.replaceAll('&', '&amp;')), path + ' ' + heading)
     }

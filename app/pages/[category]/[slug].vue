@@ -8,7 +8,7 @@ const item = guides.find(g => g.slug === route.params.slug && g.category === rou
 if (!item) throw createError({ statusCode: 404 })
 
 const loadArticle = import.meta.glob('../../data/guides/*.js', { import: 'default' })
-const { updated, table, sections, sources, relatedTip, ticket } = await loadArticle['../../data/guides/' + item.slug + '.js']()
+const { updated, table, sections, sources, relatedTip, ticket, notice } = await loadArticle['../../data/guides/' + item.slug + '.js']()
 const category = categories[item.category]
 const title = item.seoTitle + ' – Cap Escapade'
 const related = guides.filter(g => g.category === item.category && g.slug !== item.slug)
@@ -50,6 +50,7 @@ useSeoMeta({
         <div>
           <p class="text-stoneblue text-sm mb-4">Par <NuxtLink to="/a-propos" class="subtle-link">Cap Escapade</NuxtLink> · Mis à jour le <time :datetime="updated">{{ updateLabel }}</time></p>
           <p class="font-serif text-[1.32rem] leading-relaxed">{{ item.summary }}</p>
+          <GuideNotice v-if="notice" :notice="notice" />
           <details class="my-6 border-y border-rule py-4">
             <summary class="font-semibold">Dans ce guide</summary>
             <nav aria-label="Sommaire du guide" class="mt-4 flex flex-col gap-3 text-sm text-stoneblue">

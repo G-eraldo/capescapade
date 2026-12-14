@@ -50,3 +50,9 @@ Après publication, lancer `node tests/production.js https://capescapade.fr` pui
 ## GetYourGuide
 
 - [x] Ajouter six offres et deux billets, puis contrôler les liens, le rendu et les identifiants de mesure.
+
+## Travaux ferroviaires aux Cinque Terre
+
+- [x] Vérifier les dates et les horaires publiés par RFI.
+- [x] Afficher dans le guide de La Spezia les seules interruptions en cours ou à venir.
+- [x] Simuler les trois échéances à l’heure italienne à 320 et 1 440 px et intégrer le contrôle de l’alerte au test de production.
