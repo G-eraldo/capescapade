@@ -1,13 +1,13 @@
 export const categories = {
   'montgolfiere': {
     label: 'Montgolfière',
-    title: 'Vol en montgolfière dans le Val de Loire',
-    text: 'Amboise, Chenonceau ou Blois ? Comparez les points de rendez-vous, le temps passé en vol et les conditions de report dans le Val de Loire.'
+    title: 'Vol en montgolfière aux châteaux de la Loire',
+    text: 'Quel prix pour deux à Amboise, Chenonceau ou Blois ? Comparez les rendez-vous, les billets pour le week-end et les conditions de report avant de choisir votre vol.'
   },
   'escales-croisiere': {
     label: 'Escales de croisière',
     title: 'Excursions en escale de croisière en Italie',
-    text: 'Depuis le port, combien de temps reste-t-il pour visiter ? Préparez votre sortie en Italie en tenant compte du trajet de retour et de l’heure de remontée à bord.'
+    text: 'Rome, les Cinque Terre, Pise ou Pompéi ? Comparez les trajets depuis le port, le budget pour deux et le temps de visite avant de remonter à bord.'
   }
 }
 
@@ -47,14 +47,14 @@ export const guides = [
     category: "escales-croisiere",
     slug: "la-spezia",
     published: "2026-12-13",
-    updated: "2026-12-14",
+    updated: "2026-12-15",
     getYourGuide: {
       url: "https://www.getyourguide.fr/la-spezia-l1348/cinque-terre-en-train-depuis-la-spezia-t565596/?partner_id=MCOBRYB&utm_medium=online_publisher",
       note: "Départ de la gare ou du terminal selon la formule."
     },
     country: "Italie",
     place: "La Spezia",
-    title: "Les Cinque Terre en train depuis La Spezia en escale",
+    title: "Cinque Terre en train depuis La Spezia, billets ou Train Card ?",
     image: "manarola",
     alt: "Maisons colorées de Manarola au-dessus de la Méditerranée",
     duration: "Journée",
@@ -63,10 +63,10 @@ export const guides = [
     offer: "Excursion accompagnée en train",
     partner: "Shore Experience",
     url: "https://www.shore-experience.com/fr/cinque-terre-en-train-de-la-spezia/",
-    summary: "Pour visiter les Cinque Terre en escale à La Spezia, commencez par Vernazza puis revenez par Manarola. Ce parcours demande trois trajets en train par personne. Comparez leur prix au forfait du jour et vérifiez les deux derniers retours compatibles avec votre bateau avant de partir.",
+    summary: "Depuis La Spezia, visiter Vernazza et Manarola demande trois trajets en train. En ajouter un quatrième pour voir un autre village peut rendre la Train Card plus intéressante. Comparez les deux budgets à votre date et repérez deux trains de retour compatibles avec votre escale.",
     tip: "Notez deux trains qui vous permettent de rentrer à temps puis visez le premier. Si le départ du navire change, supprimez un village avant de réduire votre marge de retour.",
-    seoTitle: "Escale à La Spezia, visiter les Cinque Terre en train",
-    description: "Depuis le port de La Spezia, préparez un itinéraire en train vers Vernazza et Manarola. Comparez billets, Train Card et excursion avec accompagnateur.",
+    seoTitle: "Cinque Terre en train depuis La Spezia, billets ou pass ?",
+    description: "Calculez le prix des billets et de la Train Card pour deux ou trois villages des Cinque Terre. Préparez votre retour au port de La Spezia.",
     viator: {
       url: "https://www.viator.com/fr-FR/tours/La-Spezia/Cinque-Terre-by-Train-from-La-Spezia/d29856-6980P86",
       affiliateUrl: "https://www.viator.com/fr-FR/tours/La-Spezia/Cinque-Terre-by-Train-from-La-Spezia/d29856-6980P86?pid=P00337633&mcid=42383&medium=link",
@@ -170,14 +170,14 @@ export const guides = [
     category: "montgolfiere",
     slug: "blois",
     published: "2026-12-13",
-    updated: "2026-12-14",
+    updated: "2026-12-15",
     getYourGuide: {
       url: "https://www.getyourguide.fr/cheverny-l200482/vol-en-montgolfiere-au-dessus-de-la-vallee-de-la-loire-et-de-ses-chateaux-t1402435/?partner_id=MCOBRYB&utm_medium=online_publisher",
       note: "Autre départ à Chaumont-sur-Loire."
     },
     country: "France",
     place: "Blois",
-    title: "Vol en montgolfière près de Blois et visite de Chambord",
+    title: "Montgolfière à Blois et Chambord, quel prix pour deux ?",
     image: "blois",
     alt: "Le château de Chambord et son reflet au crépuscule",
     duration: "3 h",
@@ -186,15 +186,47 @@ export const guides = [
     offer: "Vol classique, tarif habituel",
     partner: "Aérocom",
     url: "https://www.aerocom.fr/vol-classique/",
-    summary: "Près de Blois, deux places en montgolfière reviennent à 418 € au tarif habituel d’Aérocom. Pour combiner le vol avec Chambord, comptez trois heures pour la sortie en ballon et environ deux heures pour le château, hors trajets. Le vent détermine si vous pourrez voir le domaine depuis la nacelle.",
+    summary: "Pour deux adultes, comptez 418 € au tarif habituel d’Aérocom près de Blois ou 498 € pour le billet de Chambord Montgolfière. Les 80 € d’écart tiennent au choix de la prestation. Dans les deux cas, le vent détermine le parcours et la visite du château se réserve séparément.",
     tip: "Si Chambord est la raison du voyage, réservez du temps au sol pour le visiter. Le pilote choisit le terrain en fonction du vent, et aucun trajet en ballon ne garantit la vue sur le château.",
-    seoTitle: "Montgolfière à Blois, prix et journée à Chambord",
-    description: "Préparez un vol en montgolfière près de Blois. Prix pour deux, saison des vols, durée et itinéraires pour associer le ballon à une visite de Chambord.",
+    seoTitle: "Montgolfière à Blois et Chambord, prix pour deux",
+    description: "Comparez deux vols en nacelle partagée, à 418 € et 498 € pour deux adultes. Choisissez le lieu de départ et gardez du temps pour visiter Chambord.",
     viator: {
       url: "https://www.viator.com/tours/Loire-Valley/Hot-air-balloon-flight-over-the-Loire-Valley/d178-465036P1",
       affiliateUrl: "https://www.viator.com/tours/Loire-Valley/Hot-air-balloon-flight-over-the-Loire-Valley/d178-465036P1?pid=P00337633&mcid=42383&medium=link",
       title: "Vol en Sologne",
       note: "Rendez-vous au Controis-en-Sologne. Prévoyez le trajet depuis Blois pour rejoindre l’équipe."
+    }
+  },
+  {
+    category: "escales-croisiere",
+    slug: "naples",
+    published: "2026-12-15",
+    updated: "2026-12-15",
+    country: "Italie",
+    place: "Naples",
+    title: "Visiter Pompéi depuis Naples en escale, train ou excursion ?",
+    image: "pompei",
+    alt: "Les colonnes et les ruines du forum de Pompéi",
+    duration: "Demi-journée",
+    tags: "port croisière Italie train Circumvesuviana Pompei Scavi Garibaldi Vésuve visite guidée",
+    price: 26.60,
+    offer: "Train aller-retour et entrée, hors trajet du port à la gare",
+    partner: "Visite libre",
+    url: "https://pompeiisites.org/en/visiting-info/timetables-and-tickets/",
+    referenceLabel: "Voir les billets du parc",
+    summary: "Depuis Naples, deux adultes dépensent 53,20 € pour le train aller-retour et l’entrée dans la cité antique de Pompéi. Ajoutez le trajet entre le port et la gare de Garibaldi. Si votre escale est courte, comparez ce parcours à une excursion de quatre heures avec prise en charge au port.",
+    tip: "Au retour, visez le premier des deux trains compatibles avec votre heure limite à bord. Si vous n’avez plus de second train possible avant même de quitter le port, gardez la visite de Pompéi pour une autre fois.",
+    seoTitle: "Pompéi depuis Naples en escale, train ou excursion ?",
+    description: "Du port de Naples à Pompéi, comparez train et excursion guidée. Budget pour deux, gare à choisir et deux exemples de retour vers le navire.",
+    viator: {
+      url: "https://www.viator.com/tours/Naples/Naples-Shore-Excursion-Pompeii-Half-day-Trip-from-Naples/d508-2958PRTPOMPEII",
+      affiliateUrl: "https://www.viator.com/tours/Naples/Naples-Shore-Excursion-Pompeii-Half-day-Trip-from-Naples/d508-2958PRTPOMPEII?pid=P00337633&mcid=42383&medium=link",
+      title: "Pompéi depuis le port",
+      note: "Environ quatre heures avec aller-retour au port, entrée et visite guidée. Vérifiez le rendez-vous selon votre quai."
+    },
+    getYourGuide: {
+      url: "https://www.getyourguide.fr/pompei-campanie-l156880/decouvrez-pompei-visite-a-pied-en-francais-de-la-ville-ensevelie-t825786/?partner_id=MCOBRYB&utm_medium=online_publisher",
+      note: "Visite de deux heures sur place. Vérifiez la langue du créneau et organisez le trajet depuis Naples."
     }
   }
 ].map(guide => ({

@@ -15,7 +15,7 @@ export default {
   },
   table: {
     includeOffer: false,
-    title: 'Combien coûtent trois trajets dans les Cinque Terre en 2026 ?',
+    title: 'Trois billets ou une Train Card pour la journée ?',
     head: ['Période ou tranche', '3 trajets adulte', 'Carte adulte 1 jour'],
     rows: [
       ['Du 2 novembre au 31 décembre 2026', 'Selon les gares', '17,30 €'],
@@ -23,7 +23,7 @@ export default {
       ['Tranche B, 8 € le trajet', '24 €', '29,50 €'],
       ['Tranche C, 10 € le trajet', '30 €', '35 €']
     ],
-    note: 'Les tranches A, B et C s’appliquaient du 14 mars au 1er novembre 2026. Sur cette période, trois billets coûtaient de 5 à 7 € de moins par adulte que la carte pour le train seul. Le calendrier 2027 est à vérifier séparément.'
+    note: 'Prix par adulte de 12 à 69 ans. Les tranches A, B et C s’appliquaient du 14 mars au 1er novembre 2026. Pour trois trajets, les billets séparés économisaient de 5 à 7 € par personne. Pour 2027, vérifiez le calendrier et les tarifs de votre journée.'
   },
   sections: [
     ['Du terminal de croisière à La Spezia Centrale',
@@ -52,6 +52,7 @@ export default {
     label: 'budget du train pour Rome'
   },
   sources: [
+    ['Parc national · choisir la date et vérifier le prix de la Train Card', 'https://card.parconazionale5terre.it/it/ticketingtreno', 'Billetterie du parc'],
     ['Parc national des Cinque Terre · cartes, périodes et tarifs', 'https://www.parconazionale5terre.it/Fpage.php?id=396', 'Parc national des Cinque Terre'],
     ['Trenitalia · liaisons et billets pour les Cinque Terre', 'https://www.trenitalia.com/it/regionale/collegamenti-regionale/cinque-terre-in-treno.html', 'Trenitalia'],
     ['Shore Experience · tarifs des excursions au départ de La Spezia', 'https://www.shore-experience.com/fr/la-spezia/']

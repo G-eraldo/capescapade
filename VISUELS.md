@@ -1,6 +1,6 @@
 # Origine des visuels
 
-Les cinq photographies des guides sont distribuées avec leurs [crédits, liens vers les originaux et licences](app/pages/a-propos.vue), visibles sur /a-propos. Leurs fichiers WebP conservent les licences indiquées.
+Les photographies des guides sont distribuées avec leurs [crédits, liens vers les originaux et licences](app/pages/a-propos.vue), visibles sur /a-propos. Leurs fichiers WebP conservent les licences indiquées.
 
 Le logo vectoriel `public/embleme.svg` a été dessiné pour Cap Escapade.
 

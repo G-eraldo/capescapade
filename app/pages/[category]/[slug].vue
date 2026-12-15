@@ -11,7 +11,7 @@ const loadArticle = import.meta.glob('../../data/guides/*.js', { import: 'defaul
 const { table, sections, sources, relatedTip, ticket, notice } = await loadArticle['../../data/guides/' + item.slug + '.js']()
 const { published, updated } = item
 // Le troisième champ désigne une référence à afficher aussi sous le comparatif.
-const references = [[item.partner + ' · ' + item.offer, item.url, table.includeOffer === false ? null : item.partner], ...sources]
+const references = [[item.referenceLabel || item.partner + ' · ' + item.offer, item.url, table.includeOffer === false ? null : item.partner], ...sources]
 const tableSources = references.filter(([, , label]) => label)
 const category = categories[item.category]
 const title = item.seoTitle + ' – Cap Escapade'
@@ -63,6 +63,7 @@ useSeoMeta({
             <summary class="font-semibold">Dans ce guide</summary>
             <nav aria-label="Sommaire du guide" class="mt-4 flex flex-col gap-3 text-sm text-stoneblue">
               <a class="subtle-link" href="#comparatif">{{ table.title }}</a>
+              <a v-if="item.slug === 'la-spezia'" class="subtle-link" href="#train-card">Calculer le coût des trajets et de la Train Card</a>
               <a v-for="([heading], i) in sections" :key="heading" :href="'#conseil-' + (i + 1)" class="subtle-link">{{ heading }}</a>
               <a class="subtle-link" href="#sources">Sources et tarifs</a>
             </nav>
@@ -94,6 +95,7 @@ useSeoMeta({
               </template>
             </p>
           </section>
+          <TrainCardCalculator v-if="item.slug === 'la-spezia'" />
           <div class="bg-[#f9efe6] p-5 sm:p-6 rounded-xl mt-7">
             <h2 class="flex gap-2 items-center text-xl mb-2 font-semibold"><Compass :size="19" class="text-rust" /> Notre conseil</h2>
             <p class="leading-relaxed">{{ item.tip }}</p>

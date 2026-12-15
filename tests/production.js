@@ -65,6 +65,11 @@ for (const path of [...paths, ...privatePaths]) {
   }
   const guide = guides.find(g => g.path === path)
   if (guide) {
+    assert.equal(body.includes('id="train-card"'), guide.slug === 'la-spezia', path)
+    if (guide.slug === 'naples') {
+      assert.ok(body.includes('53,20 €') && body.includes('14 h 43') && body.includes('15 h 13'))
+      assert.ok(body.includes('id="affiliate-viator-naples"') && body.includes('id="affiliate-getyourguide-naples"'))
+    }
     const article = graph.find(n => n['@type'] === 'Article')
     assert.equal(article.headline, guide.title, path)
     assert.equal(article.description, guide.description, path)

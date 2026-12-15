@@ -19,6 +19,8 @@ test('La recherche ignore les accents, la ponctuation, la casse et l’ordre des
   assert.equal(matchGuides(guides, 'montgolfiere').length, 3)
   assert.equal(matchGuides(guides, 'Pise escale')[0].slug, 'livourne')
   assert.equal(matchGuides(guides, 'ROME, italie')[0].slug, 'civitavecchia')
+  assert.equal(matchGuides(guides, 'Pompei escale')[0].slug, 'naples')
+  assert.equal(matchGuides(guides, 'Train Card')[0].slug, 'la-spezia')
   assert.equal(matchGuides(guides, 'VENISE').length, 0)
   assert.equal(matchGuides(guides, '  ').length, guides.length)
 })

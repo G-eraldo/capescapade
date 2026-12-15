@@ -22,7 +22,7 @@ Pour un nouveau guide, ajouter les deux versions WebP du visuel dans `public/ima
 
 Dans [shared/guides.js](shared/guides.js), renseigner `viator.affiliateUrl` avec le lien HTTPS généré par Viator pour l’activité indiquée dans `viator.url`. Conserver cette URL publique pour identifier la fiche. Une campagne par guide permet de distinguer les réservations. Un champ vide conserve le lien ordinaire, sans attribution de commission.
 
-Le premier bouton des six guides ouvre Viator. À Chenonceau, Viator fournit le tarif du calculateur. Dans les cinq autres guides, le budget indique le nom du prestataire comparé et un lien secondaire vers son offre. Pour activer l’affiliation de ce prestataire, renseigner `affiliateUrl` directement sur le guide. Chaque lien rémunéré porte la mention « Lien affilié » et l’attribut `rel="sponsored noopener"`.
+Le premier bouton des guides ouvre Viator. À Chenonceau, Viator fournit le tarif du calculateur. Les autres budgets indiquent le prestataire comparé ou, à Naples, le coût de la visite libre avec le train. Le champ facultatif `referenceLabel` précise la destination du lien secondaire. Pour activer l’affiliation du prestataire comparé, renseigner `affiliateUrl` directement sur le guide. Chaque lien rémunéré porte la mention « Lien affilié » et l’attribut `rel="sponsored noopener"`.
 
 ## Lire les clics dans GA4
 

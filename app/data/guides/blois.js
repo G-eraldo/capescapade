@@ -1,19 +1,20 @@
 export default {
   table: {
-    title: 'Quel prix pour un vol en montgolfière près de Blois ?',
-    head: ['Aérocom, vol classique', 'Par adulte', 'Pour deux'],
+    title: 'Quel budget pour un vol à Blois ou à Chambord ?',
+    head: ['Nacelle partagée', 'Par adulte', 'Pour deux'],
     rows: [
-      ['Tarif habituel', '209 €', '418 €'],
-      ['Offre de Noël 2026 relevée', '159 €', '318 €'],
-      ['Prolongation éventuelle', '+ 50 €', '+ 100 €']
+      ['Aérocom classique', '209 €', '418 €'],
+      ['Billet Chambord', '249 €', '498 €'],
+      ['Aérocom Noël 2026', '159 €', '318 €']
     ],
-    note: 'Le calculateur utilise le prix habituel. Les billets de l’offre de Noël relevée sont valables du 15 mars au 31 octobre 2027. La prolongation d’un an est facturée par billet selon les conditions du prestataire.'
+    note: 'Le calculateur utilise le tarif habituel d’Aérocom. Les billets de l’offre de Noël relevée sont valables du 15 mars au 31 octobre 2027. Leur prolongation d’un an coûte 50 € par billet, soit 100 € pour deux.'
   },
   sections: [
     ['À quelle période voler dans le Loir-et-Cher ?',
       'Aérocom indique une saison de vol de début avril à fin octobre. Les départs ont lieu à l’aube ou environ trois heures avant le coucher du soleil. Pour planifier un court séjour à Blois, attendez de connaître le créneau disponible avant de choisir vos horaires de train.',
       'Un cadeau acheté en décembre peut donc servir pour une sortie au printemps. Vérifiez la date limite imprimée sur le billet, les jours utilisables et le délai pour demander une prolongation. À deux, le coût d’une prolongation peut absorber les 100 € économisés grâce à la promotion relevée.'],
     ['Où se trouve le point de départ ?',
+      'Chambord Montgolfière propose des terrains près du mur du domaine. Le billet Chambord est valable tous les jours, du printemps à l’automne selon la météo. Le vol dure environ une heure. Avant de payer le supplément de 40 € par personne, demandez quelles possibilités de report vous aurez si le vent éloigne le ballon du château.',
       'Pour un vol classique Aérocom, la confirmation par SMS précise le lieu et l’heure du rendez-vous. Le pilote choisit le terrain en fonction du vent, puis l’équipe vous y conduit. Un hébergement dans le centre de Blois ne garantit donc pas un départ accessible à pied.',
       'Une autre sortie proposée sur Viator indique le 8 rue du Grand Mont au Controis-en-Sologne. Elle annonce environ trois heures et quarante-cinq minutes. Si vous comparez cette prestation à celle d’Aérocom, ajoutez le trajet depuis votre hébergement et vérifiez le lieu de retour avant de choisir.'],
     ['Que fait-on pendant les trois heures de la formule classique ?',
@@ -39,6 +40,7 @@ export default {
     label: 'possibilités de prise en charge à Amboise'
   },
   sources: [
+    ['Chambord Montgolfière · tarif et conditions du billet Chambord', 'https://www.chambordmontgolfiere.com/produits/vol-montgolfiere-billet-chambord/', 'Billet Chambord'],
     ['Aérocom · conditions du billet de Noël 2026', 'https://www.aerocom.fr/vol-classique-offre-noel/', 'Aérocom (Noël)'],
     ['Aérocom · rendez-vous et déroulement du vol', 'https://www.aerocom.fr/preparer-mon-vol/'],
     ['Domaine de Chambord · durée de visite, stationnement et transports', 'https://www.chambord.org/informations-pratiques/aides-et-faq']

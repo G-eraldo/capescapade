@@ -6,6 +6,13 @@ useSiteGraph({ path: '/a-propos', name: title, description })
 useSeoMeta({ title, description, ogTitle: title, ogDescription: description })
 const photos = [
   {
+    "picture": "Colonnes du forum de Pompéi",
+    "author": "Wknight94",
+    "source": "https://commons.wikimedia.org/wiki/File:Pompeii_forum_columns.jpg",
+    "license": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
     "picture": "Chenonceau",
     "author": "Ant°AM (Antoine Montulé)",
     "source": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Chenonceau_-_Reflets_fa%C3%A7ade_Est.jpg",

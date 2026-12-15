@@ -51,7 +51,7 @@ const viator = computed(() => props.item.viator)
         <a :id="(item.affiliateUrl ? 'affiliate' : 'offer') + '-reference-' + item.slug"
           :href="item.affiliateUrl || item.url" :rel="item.affiliateUrl ? 'sponsored noopener' : 'noopener'"
           class="subtle-link inline-flex items-center gap-1 text-sm font-semibold mt-3" target="_blank">
-          Comparer sur {{ item.partner }} <ArrowUpRight :size="15" aria-hidden="true" />
+          {{ item.referenceLabel || 'Comparer sur ' + item.partner }} <ArrowUpRight :size="15" aria-hidden="true" />
         </a>
       </template>
     </section>
