@@ -20,7 +20,7 @@ useSeoMeta({ title, description, ogTitle: title, ogDescription: description, rob
             <a class="subtle-link break-words" href="mailto:contact@lafabriqueducode.fr">contact@lafabriqueducode.fr</a><br>
             <a class="subtle-link" href="tel:+33767265366">07 67 26 53 66</a>
           </address>
-          <p>RCS Amiens 994 074 458<br>SIRET 994 074 458 00010</p>
+          <p>RCS Amiens 994 074 458<br>SIRET 994 074 458 00021</p>
           <p class="mt-4">Gérald François est directeur de la publication.</p>
         </section>
         <section>
