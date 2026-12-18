@@ -46,6 +46,7 @@ export const guides = [
   {
     category: "escales-croisiere",
     slug: "la-spezia",
+    formula: "Excursion",
     destination: "Cinque Terre en train",
     photoPlace: "Manarola",
     published: "2026-12-13",
@@ -79,6 +80,7 @@ export const guides = [
   {
     category: "escales-croisiere",
     slug: "civitavecchia",
+    formula: "Transport",
     destination: "Rome en train ou en car",
     photoPlace: "Rome",
     published: "2026-12-13",
@@ -142,6 +144,7 @@ export const guides = [
   {
     category: "escales-croisiere",
     slug: "livourne",
+    formula: "Excursion",
     destination: "Pise ou Florence et Pise",
     photoPlace: "Pise",
     published: "2026-12-13",
@@ -212,6 +215,7 @@ export const guides = [
   {
     category: "escales-croisiere",
     slug: "naples",
+    formula: "Autonomie",
     destination: "Pompéi depuis le port",
     photoPlace: "Pompéi",
     published: "2026-12-15",
@@ -246,6 +250,7 @@ export const guides = [
   {
     category: "escales-croisiere",
     slug: "marseille",
+    formula: "Autonomie",
     getYourGuide: {
       url: "https://www.getyourguide.com/marseille-l292/marseille-tour-the-historic-panier-t622141/?partner_id=MCOBRYB&utm_medium=online_publisher",
       note: "Autre parcours de 2 h 30 dans le Panier, au départ de la mairie, quai du Port. Vérifiez le créneau en français."
@@ -285,6 +290,8 @@ export const guides = [
   {
     category: "escales-croisiere",
     slug: "barcelone",
+    formula: "Autonomie",
+    cardOffer: "Cruise Bus, métro et entrée simple à la Sagrada Família",
     getYourGuide: {
       url: "https://www.getyourguide.com/barcelona-l45/barcelona-sagrada-familia-skip-the-line-entry-ticket-tour-t288805/?partner_id=MCOBRYB&utm_medium=online_publisher",
       note: "Visite guidée de 1 h 30. Rendez-vous au 1, avenue de Gaudí, au moins 15 minutes avant le départ. Vérifiez la langue du créneau."

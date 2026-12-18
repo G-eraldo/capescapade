@@ -64,18 +64,20 @@ for (const path of [...paths, ...privatePaths]) {
     assert.doesNotMatch(title, /Europe|montgolfière/i)
     assert.deepEqual(page.mainEntity.itemListElement.map(item => item.url), ports.map(port => publicOrigin + port.path))
     const main = body.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] || ''
+    assert.ok(!main.includes('janvier 2027'))
+    for (const port of ports) assert.ok(port.formula && main.includes('>' + port.formula + '<'))
     for (const link of [...ports.map(p => p.path), '/montgolfiere', '/escales-croisiere#compare',
-      '/escales-croisiere#heure-retour', '/escales-croisiere/la-spezia#train-card']) {
+      '/escales-croisiere#heure-retour', '/escales-croisiere#choisir']) {
       assert.ok(main.includes('href="' + link + '"'), link)
     }
   }
   if (path === '/a-propos') assert.ok(body.includes('Gérald François') && body.includes('id="methode"'))
   const category = path.slice(1)
   if (Object.hasOwn(categories, category)) {
-    if (category === 'escales-croisiere') assert.ok(body.includes('id="heure-retour"') && body.includes('15 h 30'))
+    if (category === 'escales-croisiere') assert.ok(body.includes('id="heure-retour"') && body.includes('15 h 30') && body.includes('id="choisir"'))
     const comparison = body.match(/<dl[^>]*>([\s\S]*?)<\/dl>/)?.[1]
     for (const item of guides.filter(g => g.category === category)) {
-      assert.ok(comparison?.includes('href="' + item.path + '"') && comparison.includes(item.partner), path)
+      assert.ok(comparison?.includes('href="' + item.path + '"') && comparison.includes(item.formula || item.partner), path)
     }
   }
   const guide = guides.find(g => g.path === path)

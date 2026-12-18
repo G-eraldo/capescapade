@@ -74,7 +74,7 @@ useSeoMeta({ title, description: category.text, ogTitle: title, ogDescription: c
           </dd>
           <dd class="md:text-right">
             <strong class="font-serif text-xl">{{ euros(item.price * 2) }}</strong>
-            <span class="block text-sm mt-1 text-stoneblue">{{ item.partner }} · {{ item.offer }}</span>
+            <span class="block text-sm mt-1 text-stoneblue">{{ item.formula || item.partner }} · {{ item.offer }}</span>
             <FavoriteButton v-if="!balloon" :item="item" class="mt-2 py-2 text-sm" v-slot="{ liked }">{{ liked ? 'Dans mes favoris' : 'Ajouter aux favoris' }}</FavoriteButton>
           </dd>
         </div>
@@ -88,8 +88,8 @@ useSeoMeta({ title, description: category.text, ogTitle: title, ogDescription: c
       </template>
       <div v-else class="grid lg:grid-cols-[1.5fr_1fr] gap-8 xl:gap-16 border-t border-rule pt-10">
         <ReturnPlanner />
-        <aside class="lg:self-start p-6 sm:p-8 bg-[#f9efe6] rounded-2xl">
-          <h2 class="text-2xl">En autonomie ou en excursion ?</h2>
+        <aside id="choisir" class="scroll-mt-8 lg:self-start p-6 sm:p-8 bg-[#f9efe6] rounded-2xl">
+          <h2 class="text-2xl">Visite libre ou excursion ?</h2>
           <p class="mt-4">En autonomie, additionnez les trajets depuis le quai, les billets d’entrée et les transferts. Gardez une autre possibilité de retour si vous manquez le premier départ.</p>
           <p class="mt-4">Pour une excursion, vérifiez le point de rendez-vous et le lieu de dépose. Une arrivée au centre-ville peut encore vous laisser une navette à prendre avant de rejoindre le navire.</p>
           <NuxtLink to="/a-propos#methode" class="subtle-link inline-block mt-5 font-medium">Comment nous vérifions les trajets</NuxtLink>

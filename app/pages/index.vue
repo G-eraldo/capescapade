@@ -1,5 +1,5 @@
 <script setup>
-import { ArrowRight, Clock3, TrainFront, Wallet } from '@lucide/vue'
+import { ArrowRight, Clock3, Compass, Wallet } from '@lucide/vue'
 import { ports } from '#shared/guides.js'
 
 const title = 'Escales de croisière en Méditerranée – Cap Escapade'
@@ -10,7 +10,7 @@ useSeoMeta({ title, description, ogTitle: title, ogDescription: description, ogI
 const tools = [
   { icon: Wallet, title: 'Quel budget pour deux ?', text: 'Comparez le coût du trajet et les visites comprises au départ de chaque port.', to: '/escales-croisiere#compare' },
   { icon: Clock3, title: 'À quelle heure repartir ?', text: 'Déduisez le trajet, le transfert au navire et votre marge de l’heure limite à bord.', to: '/escales-croisiere#heure-retour' },
-  { icon: TrainFront, title: 'Billets ou Train Card ?', text: 'Pour les Cinque Terre, faites le calcul selon le nombre de villages et de voyageurs.', to: '/escales-croisiere/la-spezia#train-card' }
+  { icon: Compass, title: 'Visite libre ou excursion ?', text: 'Comparez les trajets, les entrées incluses et la souplesse des horaires avant de choisir.', to: '/escales-croisiere#choisir' }
 ]
 </script>
 
