@@ -1,4 +1,10 @@
 export default {
+  ticket: {
+    after: 4,
+    label: 'Voir le billet avec audioguide',
+    note: 'Pour visiter à votre rythme, avec audioguide en français. Respectez le créneau d’entrée et comparez le tarif avec la billetterie officielle.',
+    url: 'https://www.getyourguide.com/barcelona-l45/sagrada-familia-skip-the-line-ticket-t50027/?partner_id=MCOBRYB&utm_medium=online_publisher'
+  },
   table: {
     title: 'Quel budget depuis Adossat pour visiter Barcelone ?',
     head: ['Aller-retour et visite', 'Un adulte', 'Deux adultes'],

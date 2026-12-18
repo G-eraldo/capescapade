@@ -113,7 +113,7 @@ useSeoMeta({
                 rel="sponsored noopener" class="subtle-link font-semibold">
                 {{ ticket.label }} sur GetYourGuide <ArrowUpRight class="inline" :size="16" aria-hidden="true" />
               </a>
-              <p class="text-sm mt-2 text-stoneblue">Billet vendu séparément du vol. Lien affilié pouvant donner lieu à une commission pour Cap Escapade.</p>
+              <p class="text-sm mt-2 text-stoneblue">{{ ticket.note || 'Billet vendu séparément du vol.' }} Lien affilié pouvant donner lieu à une commission pour Cap Escapade.</p>
             </div>
             <p v-if="linkedGuide && relatedTip.after === i + 1" class="mt-4 text-[1.06rem] leading-[1.8] text-stoneblue">
               {{ relatedTip.text }} <NuxtLink class="subtle-link font-medium text-ink" :to="linkedGuide.path">{{ relatedTip.label }}</NuxtLink>.

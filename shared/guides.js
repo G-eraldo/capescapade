@@ -246,6 +246,10 @@ export const guides = [
   {
     category: "escales-croisiere",
     slug: "marseille",
+    getYourGuide: {
+      url: "https://www.getyourguide.com/marseille-l292/marseille-tour-the-historic-panier-t622141/?partner_id=MCOBRYB&utm_medium=online_publisher",
+      note: "Autre parcours de 2 h 30 dans le Panier, au départ de la mairie, quai du Port. Vérifiez le créneau en français."
+    },
     published: "2026-12-18",
     updated: "2026-12-18",
     place: "Marseille",
@@ -281,6 +285,10 @@ export const guides = [
   {
     category: "escales-croisiere",
     slug: "barcelone",
+    getYourGuide: {
+      url: "https://www.getyourguide.com/barcelona-l45/barcelona-sagrada-familia-skip-the-line-entry-ticket-tour-t288805/?partner_id=MCOBRYB&utm_medium=online_publisher",
+      note: "Visite guidée de 1 h 30. Rendez-vous au 1, avenue de Gaudí, au moins 15 minutes avant le départ. Vérifiez la langue du créneau."
+    },
     published: "2026-12-18",
     updated: "2026-12-18",
     place: "Barcelone",

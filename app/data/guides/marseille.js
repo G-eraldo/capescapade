@@ -1,4 +1,10 @@
 export default {
+  ticket: {
+    after: 6,
+    label: 'Voir la balade de 2 h avec un habitant',
+    note: 'Vérifiez le point de départ, le lieu de fin et la langue avant de réserver.',
+    url: 'https://www.getyourguide.com/marseille-l292/marseille-historic-old-town-tour-with-a-local-t692409/?partner_id=MCOBRYB&utm_medium=online_publisher'
+  },
   table: {
     title: 'Quel budget du terminal MPCT au Vieux-Port ?',
     head: ['Aller-retour', 'Un adulte', 'Deux adultes'],
