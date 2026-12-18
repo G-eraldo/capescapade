@@ -5,7 +5,7 @@ import { ports } from '#shared/guides.js'
 const title = 'Escales de croisière en Méditerranée – Cap Escapade'
 const description = 'Préparez vos escales en Méditerranée. Comparez les trajets depuis le port, le budget pour deux et le temps de visite. Gardez une marge pour le retour à bord.'
 useSiteGraph({ path: '/', name: title, description, items: ports })
-useSeoMeta({ title, description, ogTitle: title, ogDescription: description, ogImageAlt: ports[0].alt })
+useSeoMeta({ title, description, ogTitle: title, ogDescription: description })
 
 const tools = [
   { icon: Wallet, title: 'Quel budget pour deux ?', text: 'Comparez le coût du trajet et les visites comprises au départ de chaque port.', to: '/escales-croisiere#compare' },

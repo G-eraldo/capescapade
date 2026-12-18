@@ -2,11 +2,13 @@ export const categories = {
   'escales-croisiere': {
     label: 'Escales de croisière',
     title: 'Escales en autonomie, quel budget pour deux ?',
+    seoTitle: 'Escales de croisière, quel budget pour deux ?',
     text: 'Comparez les trajets et les prix pour deux adultes en France, en Espagne et en Italie. Calculez à quelle heure quitter votre lieu de visite pour regagner le navire.'
   },
   'montgolfiere': {
     label: 'Montgolfière',
     title: 'Vol en montgolfière aux châteaux de la Loire',
+    seoTitle: 'Montgolfière aux châteaux de la Loire, prix',
     text: 'Quel prix pour deux à Amboise, Chenonceau ou Blois ? Comparez les rendez-vous, les billets pour le week-end et les conditions de report avant de choisir votre vol.'
   }
 }
@@ -34,7 +36,7 @@ export const guides = [
     url: "https://www.manawa.com/fr-FR/activite/france/tours/montgolfiere/vol-en-montgolfiere-a-amboise-en-touraine/5224",
     summary: "À Amboise, deux places en montgolfière coûtent 500 € au tarif de départ de Manawa. Une nacelle privée commence à 949 € par groupe, soit 449 € de plus pour un couple. Dans les deux cas, prévoyez trois heures sur place pour environ une heure de vol.",
     tip: "Sur la fiche Manawa, l’encadré spécifique au vol et la mention générale sur la météo diffèrent. Demandez les conditions de report par écrit si vous ne pouvez venir qu’une fois.",
-    seoTitle: "Montgolfière à Amboise, prix pour deux et vol privé",
+    seoTitle: "Montgolfière à Amboise, prix et vol privé",
     description: "À Amboise, deux places en montgolfière reviennent à 500 € au tarif relevé. Comparez avec un vol privé, les points de départ et les reports météo.",
     viator: {
       url: "https://www.viator.com/fr-FR/tours/Tours/Hot-Air-Balloon-Ride-over-Loire-Valley/d5092-15853P1",
@@ -68,7 +70,7 @@ export const guides = [
     url: "https://www.shore-experience.com/fr/cinque-terre-en-train-de-la-spezia/",
     summary: "Depuis La Spezia, visiter Vernazza et Manarola demande trois trajets en train. En ajouter un quatrième pour voir un autre village peut rendre la Train Card plus intéressante. Comparez les deux budgets à votre date et repérez deux trains de retour compatibles avec votre escale.",
     tip: "Notez deux trains qui vous permettent de rentrer à temps puis visez le premier. Si le départ du navire change, supprimez un village avant de réduire votre marge de retour.",
-    seoTitle: "Cinque Terre en train depuis La Spezia, billets ou pass ?",
+    seoTitle: "Cinque Terre en train depuis La Spezia, prix",
     description: "Calculez le prix des billets et de la Train Card pour deux ou trois villages des Cinque Terre. Préparez votre retour au port de La Spezia.",
     viator: {
       url: "https://www.viator.com/fr-FR/tours/La-Spezia/Cinque-Terre-by-Train-from-La-Spezia/d29856-6980P86",
@@ -102,7 +104,7 @@ export const guides = [
     url: "https://www.civitatours.fr/produit/transferts/rome-en-liberte/",
     summary: "Pour deux adultes en escale à Civitavecchia, l’aller-retour à Rome coûte environ 44 € en train jusqu’à Termini, bus portuaire compris, contre 60 € en car avec Civitatours. D’après les tarifs indicatifs de Port Mobility, le train laisse donc 16 € à deux pour vos déplacements dans Rome avant d’atteindre le prix du car.",
     tip: "Le retour du car indiqué à Largo della Pace laisse encore le trajet jusqu’au navire. Utilisez l’heure limite de remontée à bord donnée par la compagnie pour juger si la sortie convient.",
-    seoTitle: "Civitavecchia à Rome en escale, train ou navette ?",
+    seoTitle: "De Civitavecchia à Rome, train ou navette ?",
     description: "Rejoindre Rome depuis le port de Civitavecchia en train ou en car. Comparez les frais de navette, les gares et la marge de retour au navire.",
     viator: {
       url: "https://www.viator.com/tours/Rome/Rome-Hop-On-Hop-Off-by-Bus-from-Civitavecchia/d511-6980P94",
@@ -132,7 +134,7 @@ export const guides = [
     partner: "Viator",
     summary: "Près de Chenonceau, deux places en montgolfière reviennent à 458 € au tarif de départ relevé sur Viator en décembre 2026. Pour un samedi, l’offre de décembre de Loire et Montgolfière revenait à 438 € pour deux, ou 488 € avec l’option de remboursement. Vérifiez les conditions de cette option avant de comparer les billets.",
     tip: "Enregistrez deux adresses différentes sur votre téléphone. Le vol présenté commence à Saint-Georges-sur-Cher. L’entrée du château est à Chenonceaux.",
-    seoTitle: "Montgolfière à Chenonceau pour deux, prix et départ",
+    seoTitle: "Montgolfière à Chenonceau, prix pour deux",
     description: "Combien coûte un vol en montgolfière à Chenonceau pour deux ? Comparez les billets, le rendez-vous à Saint-Georges-sur-Cher et la visite du château.",
     viator: {
       url: "https://www.viator.com/fr-FR/tours/Loire-Valley/Hot-Air-Balloon-Flight-over-the-castle-of-Chenonceau-France/d178-188117P1",
@@ -172,7 +174,7 @@ export const guides = [
     url: "https://www.civitatours.fr/produit/transferts-toscane/bus-livourne-florence-pise/",
     summary: "Depuis le centre de Livourne, aller à Pise à deux revient à 20 € en bus et en train si chaque billet de train coûte 3 €. Le car du matin coûte 60 € à deux et évite la correspondance en gare. Pour visiter aussi Florence, comptez 80 € à deux en car. Ajoutez la navette depuis le bateau.",
     tip: "À Livourne, le car part de la via Claudio Cogorano. Vérifiez où vous dépose la navette du bateau et comment rejoindre le quai après l’excursion.",
-    seoTitle: "Escale à Livourne, Pise et Florence en train ou en car",
+    seoTitle: "Escale à Livourne, Pise et Florence en train",
     description: "Depuis Livourne, comparez le train et le car pour Pise ou Florence. Budget pour deux, marche jusqu’à la tour et choix du train de retour vers le navire.",
     viator: {
       url: "https://www.viator.com/fr-FR/tours/Livorno/LIVORNO-FIRENZE-PISA-LOW-COST-TRANSFER/d22138-6980P29",
@@ -234,7 +236,7 @@ export const guides = [
     referenceLabel: "Voir les billets du parc",
     summary: "Depuis Naples, deux adultes dépensent 53,20 € pour le train aller-retour et l’entrée dans la cité antique de Pompéi. Ajoutez le trajet entre le port et la gare de Garibaldi. Si votre escale est courte, comparez ce parcours à une excursion de quatre heures avec prise en charge au port.",
     tip: "Au retour, visez le premier des deux trains compatibles avec votre heure limite à bord. Si vous n’avez plus de second train possible avant même de quitter le port, gardez la visite de Pompéi pour une autre fois.",
-    seoTitle: "Pompéi depuis Naples en escale, train ou excursion ?",
+    seoTitle: "Pompéi depuis Naples, train ou excursion ?",
     description: "Du port de Naples à Pompéi, comparez train et excursion guidée. Budget pour deux, gare à choisir et deux exemples de retour vers le navire.",
     viator: {
       url: "https://www.viator.com/tours/Naples/Naples-Shore-Excursion-Pompeii-Half-day-Trip-from-Naples/d508-2958PRTPOMPEII",

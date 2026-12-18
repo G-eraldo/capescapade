@@ -25,6 +25,7 @@ export default {
     ],
     note: 'Prix par adulte de 12 à 69 ans. Les tranches A, B et C s’appliquaient du 14 mars au 1er novembre 2026. Pour trois trajets, les billets séparés économisaient de 5 à 7 € par personne. Pour 2027, vérifiez le calendrier et les tarifs de votre journée.'
   },
+  returnExample: { boarding: '17:00', travel: 31, transfer: 45, margin: 66 },
   sections: [
     ['Du terminal de croisière à La Spezia Centrale',
       'À la sortie de la zone portuaire, le premier lieu à repérer est le terminal des navettes, Largo Michele Fiorillo. La gare de La Spezia Centrale se trouve Piazzale Medaglie d’Oro. Prévoyez le déplacement entre les deux dans votre itinéraire aller et retour.',
@@ -43,6 +44,8 @@ export default {
       'La fiche Viator exclut le transfert entre le port et la gare ainsi que les repas. Même avec un rendez-vous au terminal, demandez si le groupe marche jusqu’à la gare et quelle distance il faut parcourir. Pour une première visite avec des pauses libres, l’itinéraire autonome à deux villages peut mieux convenir.'],
     ['Quelle marge garder pour le retour au bateau ?',
       'Supposons une heure limite à bord de 17 h. Si vous réservez 45 minutes de la gare au navire et 30 minutes supplémentaires pour les imprévus, visez une arrivée à La Spezia Centrale avant 15 h 45. Ces durées sont des hypothèses de calcul. Remplacez-les par celles de votre escale.',
+      'Dans la grille 2026/2027 d’e656.net, consultée le 18 décembre 2026, deux trains partent de Manarola à 14 h 58 (arrivée 15 h 09) et à 15 h 28 (arrivée 15 h 40). Ils circulent du 20 mars au 7 novembre 2027. En dehors de cette période, cherchez d’autres départs sur Trenitalia.',
+      'Le calculateur vise le premier train et garde le second en réserve. Quittez le bord de mer à 14 h 38, ce qui laisse 20 minutes pour remonter à la gare et attendre. Les 66 minutes de marge réunissent les 30 minutes prévues et les 36 minutes gagnées en arrivant à 15 h 09 au lieu de 15 h 45.',
       'Repérez les deux dernières arrivées compatibles avec cette limite et prenez la première. En cas de perturbation annoncée, gardez un seul arrêt ou reportez la sortie. Vérifiez aussi que le train retenu s’arrête bien dans le village où vous comptez monter.']
   ],
   relatedTip: {
@@ -55,6 +58,7 @@ export default {
     ['Parc national · choisir la date et vérifier le prix de la Train Card', 'https://card.parconazionale5terre.it/it/ticketingtreno', 'Billetterie du parc'],
     ['Parc national des Cinque Terre · cartes, périodes et tarifs', 'https://www.parconazionale5terre.it/Fpage.php?id=396', 'Parc national des Cinque Terre'],
     ['Trenitalia · liaisons et billets pour les Cinque Terre', 'https://www.trenitalia.com/it/regionale/collegamenti-regionale/cinque-terre-in-treno.html', 'Trenitalia'],
+    ['E656.net · horaires Manarola–La Spezia 2026/2027', 'https://www.e656.net/orario/collegamenti/manarola/la_spezia_centrale.html'],
     ['Shore Experience · tarifs des excursions au départ de La Spezia', 'https://www.shore-experience.com/fr/la-spezia/']
   ]
 }

@@ -10,6 +10,7 @@ export default {
     ],
     note: 'Les trois formules en train comprennent 12 € de bus portuaire aller-retour par adulte. Seul le forfait BIRG inclut aussi les transports urbains de Rome. Les billets de train à l’unité sont des exemples de Port Mobility. Repas et visites en supplément.'
   },
+  returnExample: { boarding: '18:00', travel: 90, transfer: 45, margin: 73 },
   sections: [
     ['Quelle navette prendre à la sortie du navire ?',
       'Deux voyageurs qui disent « je prends la navette » peuvent aller dans des directions différentes. Pour rejoindre le car Civitatours, cherchez la navette gratuite du port vers Largo della Pace. L’équipe y annonce un accueil vers 9 h 15 pour un départ du car vers 9 h 30 ou 9 h 40. Gardez à portée de main la confirmation de votre jour d’escale.',
@@ -25,6 +26,8 @@ export default {
       'Pour une promenade, partez vers la place Navone, passez par le Panthéon puis rejoignez la fontaine de Trevi si vous avez de la marge. Si vous avez réservé le Colisée, consacrez plutôt votre journée à ce quartier et aux forums. Enregistrez immédiatement le point de reprise indiqué par l’accompagnateur.'],
     ['Le retour convient-il à votre bateau ?',
       'Civitatours annonce selon le navire un départ de Rome entre 16 h et 16 h 30 et une arrivée à Largo della Pace vers 17 h 15 ou 17 h 30. Si votre heure limite à bord est 18 h, il peut ne rester que trente minutes pour quitter le car, prendre la navette portuaire et retrouver le quai. Faites confirmer le transfert final avant de réserver.',
+      'Exemple en train pour une heure limite à bord à 18 h, avec 45 minutes de la gare au navire et 45 minutes de marge. Il faut arriver à Civitavecchia au plus tard à 16 h 30. La grille 2026/2027 d’e656.net, consultée le 18 décembre 2026, indique à Roma San Pietro un départ à 15 h 02 (arrivée 16 h 02) et un autre à 15 h 32 (arrivée 16 h 22). Ce second train ne circule ni le samedi ni les jours fériés.',
+      'Le calculateur vise le premier et garde le second en réserve. Quittez la place Saint-Pierre à 14 h 32, ce qui laisse 30 minutes pour marcher jusqu’à la gare et attendre le train. Les 73 minutes de marge réunissent les 45 minutes prévues et les 28 minutes gagnées en arrivant à 16 h 02. Vérifiez les deux trains sur Trenitalia pour votre date.',
       'En train, sélectionnez une première liaison de retour puis une seconde qui vous permet encore de prendre le bus du port. Si la seconde n’existe pas à votre horaire, écourtez votre visite. L’heure de départ du paquebot et celle de la dernière remontée à bord peuvent être différentes.'],
     ['Quand le forfait BIRG est-il rentable depuis Civitavecchia ?',
       'Le forfait BIRG pour Civitavecchia et Rome coûte 14 € par personne au barème de l’ATAC consulté en décembre 2026. Civitavecchia est en zone D et Rome compte pour deux zones. Il faut donc un billet cinq zones. Jusqu’à minuit le jour de la validation, il couvre les trains régionaux concernés et les transports urbains de Rome. Ajoutez le bus entre le quai et la gare.',
@@ -42,6 +45,7 @@ export default {
     ['ATAC · prix et validité du billet urbain BIT', 'https://www.atac.roma.it/biglietti-e-abbonamenti/bit'],
     ['Port Mobility · gare de Civitavecchia, bus et billets de train', 'https://civitavecchia.portmobility.it/en/civitavecchia-train-station', 'Port Mobility'],
     ['Port Mobility · accès au Vatican depuis Roma San Pietro', 'https://civitavecchia.portmobility.it/en/roma-san-pietro-train-station'],
+    ['E656.net · horaires Roma San Pietro–Civitavecchia 2026/2027', 'https://www.e656.net/orario/collegamenti/roma_san_pietro/civitavecchia.html'],
     ['Trenitalia · vérifier la date, les arrêts et le prix du train', 'https://www.trenitalia.com/']
   ]
 }

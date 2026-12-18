@@ -5,15 +5,17 @@ const favorites = useFavoritesStore()
 onMounted(() => favorites.load())
 
 const route = useRoute()
+const canonical = computed(() => 'https://capescapade.fr' + (route.path.replace(/\/$/, '') || '/'))
 useHead(() => ({
-  link: [{ rel: 'canonical', href: 'https://capescapade.fr' + (route.path.replace(/\/$/, '') || '/') }]
+  link: [{ rel: 'canonical', href: canonical.value }]
 }))
 useSeoMeta({
   ogSiteName: 'Cap Escapade',
   ogLocale: 'fr_FR',
   ogType: 'website',
-  ogUrl: () => 'https://capescapade.fr' + route.path,
+  ogUrl: canonical,
   ogImage: 'https://capescapade.fr/images/manarola.webp',
+  ogImageAlt: 'Maisons colorées de Manarola au-dessus de la Méditerranée',
   twitterCard: 'summary_large_image'
 })
 </script>
