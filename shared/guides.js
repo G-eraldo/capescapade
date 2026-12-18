@@ -70,7 +70,7 @@ export const guides = [
     url: "https://www.shore-experience.com/fr/cinque-terre-en-train-de-la-spezia/",
     summary: "Depuis La Spezia, visiter Vernazza et Manarola demande trois trajets en train. En ajouter un quatrième pour voir un autre village peut rendre la Train Card plus intéressante. Comparez les deux budgets à votre date et repérez deux trains de retour compatibles avec votre escale.",
     tip: "Notez deux trains qui vous permettent de rentrer à temps puis visez le premier. Si le départ du navire change, supprimez un village avant de réduire votre marge de retour.",
-    seoTitle: "Cinque Terre en train depuis La Spezia, prix",
+    seoTitle: "La Spezia, Cinque Terre en train, billet ou pass",
     description: "Calculez le prix des billets et de la Train Card pour deux ou trois villages des Cinque Terre. Préparez votre retour au port de La Spezia.",
     viator: {
       url: "https://www.viator.com/fr-FR/tours/La-Spezia/Cinque-Terre-by-Train-from-La-Spezia/d29856-6980P86",
@@ -174,7 +174,7 @@ export const guides = [
     url: "https://www.civitatours.fr/produit/transferts-toscane/bus-livourne-florence-pise/",
     summary: "Depuis le centre de Livourne, aller à Pise à deux revient à 20 € en bus et en train si chaque billet de train coûte 3 €. Le car du matin coûte 60 € à deux et évite la correspondance en gare. Pour visiter aussi Florence, comptez 80 € à deux en car. Ajoutez la navette depuis le bateau.",
     tip: "À Livourne, le car part de la via Claudio Cogorano. Vérifiez où vous dépose la navette du bateau et comment rejoindre le quai après l’excursion.",
-    seoTitle: "Escale à Livourne, Pise et Florence en train",
+    seoTitle: "Livourne, Pise et Florence en train ou en car",
     description: "Depuis Livourne, comparez le train et le car pour Pise ou Florence. Budget pour deux, marche jusqu’à la tour et choix du train de retour vers le navire.",
     viator: {
       url: "https://www.viator.com/fr-FR/tours/Livorno/LIVORNO-FIRENZE-PISA-LOW-COST-TRANSFER/d22138-6980P29",
