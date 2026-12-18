@@ -30,7 +30,7 @@ function move(step) {
     </div>
     <div class="absolute inset-x-0 bottom-5 sm:bottom-8">
       <div class="wrap flex items-center justify-between">
-        <div class="flex items-center gap-2" aria-label="Choisir le paysage">
+        <div class="flex items-center gap-2" role="group" aria-label="Choisir le paysage">
           <button v-for="(item, idx) in ports" :key="item.image" class="slide-button py-4" :aria-pressed="index === idx"
             :aria-label="'Afficher ' + item.photoPlace" @click="index = idx"><span /></button>
         </div>
