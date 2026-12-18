@@ -9,6 +9,7 @@ export default {
     ],
     note: 'Plein tarif relevé en décembre 2026. Le calcul inclut deux billets simples EAV à 3,30 € par personne et une entrée sans les villas suburbaines. Prévoyez en plus le trajet entre le quai et Garibaldi dans les deux sens, les éventuels frais de réservation et le repas.'
   },
+  returnExample: { boarding: '17:00', travel: 68, transfer: 45, margin: 92 },
   sections: [
     ['Comment rejoindre Pompéi depuis le port de Naples ?',
       'En sortant de la Stazione Marittima, rejoignez la station de métro Municipio. Prenez la ligne 1 en direction de Centro Direzionale et descendez à Garibaldi. Suivez les panneaux Circumvesuviana pour rejoindre les quais des trains EAV. Si le navire accoste à un autre quai, demandez à votre compagnie où vous pourrez sortir du port.',
@@ -22,6 +23,7 @@ export default {
     ['Quels trains de retour pour une remontée à bord à 17 h ?',
       'Exemple avec 45 minutes de Garibaldi au navire et 45 minutes de marge pour les imprévus. Il faut arriver à Garibaldi au plus tard à 15 h 30. Adaptez ces deux durées à votre quai et à la circulation du jour.',
       'Dans la grille EAV du 17 octobre 2026, le train de 14 h 05 à Pompei Scavi arrive à Garibaldi à 14 h 43. Celui de 14 h 35 arrive à 15 h 13. Visez le premier et gardez le second en réserve. Le suivant, à 15 h 05, arrive à 15 h 43 et dépasse la limite de cet exemple.',
+      'Le calculateur reprend ce premier train avec un départ du site à 13 h 35, soit 30 minutes pour sortir des fouilles et attendre sur le quai. Il compte 68 minutes jusqu’à Garibaldi et 45 minutes jusqu’au navire. Les 92 minutes de marge réunissent les 45 minutes prévues et les 47 minutes gagnées en arrivant à 14 h 43 au lieu de 15 h 30.',
       'Ces heures sont celles du départ en gare. Depuis le forum, prévoyez le chemin jusqu’à la sortie puis au quai. Consultez les horaires et les avis de circulation EAV le jour même avant de quitter Naples.'],
     ['Excursion depuis le navire ou visite guidée sur place ?',
       'L’excursion Viator prévoit environ quatre heures, dont deux sur le site, avec l’entrée et le transport depuis le port. Le rendez-vous diffère entre la Stazione Marittima et le quai 21 du Molo Carlo Pisacane. Vérifiez le lieu de reprise et l’heure de retour annoncée pour votre bateau.',

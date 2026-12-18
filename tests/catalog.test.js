@@ -17,6 +17,10 @@ test('Les liens, tarifs et médias de chaque fiche sont renseignés', () => {
     for (const suffix of ['', '-800']) assert.ok(existsSync('public/images/' + g.image + suffix + '.webp'))
   }
 })
+test('Les titres de page tiennent dans 64 caractères avec la marque', () => {
+  for (const { seoTitle } of [...guides, ...Object.values(categories)]) assert.ok((seoTitle + ' – Cap Escapade').length <= 64, seoTitle)
+})
+
 test('Les ports du carrousel et du menu couvrent tous les guides d’escale', () => {
   assert.deepEqual(ports, guides.filter(g => g.category === 'escales-croisiere'))
   assert.ok(ports.some(port => port.slug === 'naples'))

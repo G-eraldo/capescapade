@@ -37,6 +37,8 @@ export default defineNitroPlugin(nitro => {
   nitro.hooks.hook('request', event => {
     setResponseHeaders(event, securityHeaders)
     if (import.meta.dev) return
+    // Les noms d’images ne sont pas versionnés, une semaine suffit pour propager un remplacement.
+    if (event.path.startsWith('/images/')) setResponseHeader(event, 'Cache-Control', 'public, max-age=604800')
     if (getRequestProtocol(event, { xForwardedProto: true }) === 'https') {
       setResponseHeader(event, 'Strict-Transport-Security', 'max-age=31536000')
     }

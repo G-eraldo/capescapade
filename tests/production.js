@@ -24,6 +24,11 @@ async function check(path, status = 200) {
 
 const xml = (await check('/sitemap.xml')).body
 assert.deepEqual([...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]).sort(), paths.map(p => publicOrigin + p).sort())
+assert.equal((xml.match(/<lastmod>/g) || []).length, paths.length - 1, 'lastmod absent hors /a-propos')
+const icon = await fetch(origin + '/favicon.ico')
+assert.equal(Buffer.from(await icon.arrayBuffer()).readUInt32LE(0), 0x10000, 'favicon.ico')
+const photo = await fetch(origin + '/images/manarola.webp')
+assert.equal(photo.headers.get('cache-control'), 'public, max-age=604800')
 const robots = (await check('/robots.txt')).body
 assert.ok(robots.includes(publicOrigin + '/sitemap.xml'))
 assert.match(robots, /User-agent: \*\s+Allow: \/\s/)
@@ -34,6 +39,7 @@ assert.doesNotMatch(index, /partner_id=|pid=|utm_/)
 for (const path of [...paths, ...privatePaths]) {
   const { body, policy } = await check(path)
   assert.equal((body.match(/<h1[ >]/g) || []).length, 1, path)
+  assert.ok(body.includes('property="og:url" content="' + publicOrigin + path + '"') && body.includes('property="og:image:alt"'), path)
   const title = body.match(/<title>(.+?)<\/title>/)?.[1]
   assert.ok(title && !titles.has(title), path)
   titles.add(title)

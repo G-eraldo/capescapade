@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { categories, guides } from '../shared/guides.js'
+import { categories, guides, ports } from '../shared/guides.js'
 import { buildGraph, serializeGraph } from '../app/utils/structuredData.js'
 import { returnTime } from '../app/utils/returnTime.js'
 
@@ -19,6 +19,17 @@ test('Les simulations de retour et les budgets des trois escales concordent avec
     const sources = [guide.url, ...article.sources.map(([, url]) => url)]
     assert.equal(new Set(sources).size, sources.length)
     for (const option of guide.alternatives) assert.ok(sources.includes(option.url || guide.url))
+  }
+})
+
+test('Chaque guide d’escale propose une simulation de retour expliquée dans le texte', async () => {
+  const expected = { 'la-spezia': '14 h 38', civitavecchia: '14 h 32', naples: '13 h 35' }
+  for (const { slug } of ports) {
+    const { default: { returnExample, sections } } = await import('../app/data/guides/' + slug + '.js')
+    const { boarding, travel, transfer, margin } = returnExample
+    const departure = returnTime(boarding, travel, transfer, margin)
+    if (expected[slug]) assert.equal(departure, expected[slug])
+    assert.ok(sections.flat().some(text => text.includes(departure)), slug)
   }
 })
 

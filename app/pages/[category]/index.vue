@@ -21,9 +21,9 @@ const choices = balloon ? {
   marseille: 'À la porte 4, la navette gratuite rejoint la Joliette. Comptez ensuite environ 25 minutes à pied jusqu’au Vieux-Port. Le bus 35T a ses propres horaires.',
   barcelone: 'Depuis Adossat, le Cruise Bus rejoint le World Trade Center. Avant de réserver la basilique, comptez aussi le métro et le temps de rejoindre votre entrée.'
 }
-const title = (balloon ? 'Montgolfière aux châteaux de la Loire, prix pour deux' : category.title) + ' – Cap Escapade'
+const title = category.seoTitle + ' – Cap Escapade'
 useSiteGraph({ path: '/' + slug, name: category.title, description: category.text, items, category })
-useSeoMeta({ title, description: category.text, ogTitle: title, ogDescription: category.text, ogImage: 'https://capescapade.fr/images/' + items[0].image + '.webp' })
+useSeoMeta({ title, description: category.text, ogTitle: title, ogDescription: category.text, ogImage: 'https://capescapade.fr/images/' + items[0].image + '.webp', ogImageAlt: items[0].alt })
 </script>
 
 <template>
