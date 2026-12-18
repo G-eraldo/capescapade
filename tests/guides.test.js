@@ -2,6 +2,25 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { categories, guides } from '../shared/guides.js'
 import { buildGraph, serializeGraph } from '../app/utils/structuredData.js'
+import { returnTime } from '../app/utils/returnTime.js'
+
+test('Les simulations de retour et les budgets des trois escales concordent avec les exemples', async () => {
+  for (const [slug, departure, totals] of [
+    ['marseille', '15 h 05', [0, 8, 10]],
+    ['barcelone', '15 h 15', [74, 73.6, 22, 10]],
+    ['livourne', '13 h 47', [80, 60, 20, 53.6]]
+  ]) {
+    const guide = guides.find(g => g.slug === slug)
+    const { default: article } = await import('../app/data/guides/' + slug + '.js')
+    const { boarding, travel, transfer, margin } = article.returnExample
+    assert.equal(returnTime(boarding, travel, transfer, margin), departure)
+    assert.ok(article.sections.flat().some(p => p.includes(departure)))
+    assert.deepEqual([guide, ...guide.alternatives].map(option => 2 * option.price), totals)
+    const sources = [guide.url, ...article.sources.map(([, url]) => url)]
+    assert.equal(new Set(sources).size, sources.length)
+    for (const option of guide.alternatives) assert.ok(sources.includes(option.url || guide.url))
+  }
+})
 
 test('Les fiches ont des sources HTTPS, des tableaux exploitables et un lien Viator propre à chaque activité', async () => {
   const links = new Set()

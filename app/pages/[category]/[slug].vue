@@ -8,7 +8,7 @@ const item = guides.find(g => g.slug === route.params.slug && g.category === rou
 if (!item) throw createError({ statusCode: 404 })
 
 const loadArticle = import.meta.glob('../../data/guides/*.js', { import: 'default' })
-const { table, sections, sources, relatedTip, ticket, notice } = await loadArticle['../../data/guides/' + item.slug + '.js']()
+const { table, sections, sources, relatedTip, ticket, notice, returnExample } = await loadArticle['../../data/guides/' + item.slug + '.js']()
 const { published, updated } = item
 // Le troisième champ désigne une référence à afficher aussi sous le comparatif.
 const references = [[item.referenceLabel || item.partner + ' · ' + item.offer, item.url, table.includeOffer === false ? null : item.partner], ...sources]
@@ -63,6 +63,7 @@ useSeoMeta({
             <summary class="font-semibold">Dans ce guide</summary>
             <nav aria-label="Sommaire du guide" class="mt-4 flex flex-col gap-3 text-sm text-stoneblue">
               <a class="subtle-link" href="#comparatif">{{ table.title }}</a>
+              <a v-if="returnExample" class="subtle-link" href="#heure-retour">Calculer mon heure de retour</a>
               <a v-if="item.slug === 'la-spezia'" class="subtle-link" href="#train-card">Calculer le coût des trajets et de la Train Card</a>
               <a v-for="([heading], i) in sections" :key="heading" :href="'#conseil-' + (i + 1)" class="subtle-link">{{ heading }}</a>
               <a class="subtle-link" href="#sources">Sources et tarifs</a>
@@ -99,9 +100,11 @@ useSeoMeta({
           <div class="bg-[#f9efe6] p-5 sm:p-6 rounded-xl mt-7">
             <h2 class="flex gap-2 items-center text-xl mb-2 font-semibold"><Compass :size="19" class="text-rust" /> Notre conseil</h2>
             <p class="leading-relaxed">{{ item.tip }}</p>
-            <NuxtLink v-if="item.category === 'escales-croisiere'" to="/escales-croisiere#heure-retour" class="inline-block mt-3 subtle-link font-medium">Calculer mon heure de retour au navire</NuxtLink>
+            <NuxtLink v-if="returnExample" to="/escales-croisiere#compare" class="inline-block mt-3 subtle-link font-medium">Comparer les budgets des autres escales</NuxtLink>
+            <NuxtLink v-else-if="item.category === 'escales-croisiere'" to="/escales-croisiere#heure-retour" class="inline-block mt-3 subtle-link font-medium">Calculer mon heure de retour au navire</NuxtLink>
             <NuxtLink v-else to="/montgolfiere#compare" class="inline-block mt-3 subtle-link font-medium">Comparer les trois vols pour deux dans le Val de Loire</NuxtLink>
           </div>
+          <ReturnPlanner v-if="returnExample" :example="returnExample" class="mt-9" />
           <section v-for="([heading, ...paragraphs], i) in sections" :id="'conseil-' + (i + 1)" :key="heading" class="mt-10 scroll-mt-6">
             <h2 class="text-[1.7rem] leading-tight mb-3">{{ heading }}</h2>
             <p v-for="body in paragraphs" :key="body" class="text-[1.06rem] text-stoneblue leading-[1.8] mt-3">{{ body }}</p>

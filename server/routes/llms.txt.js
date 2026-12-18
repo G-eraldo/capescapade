@@ -7,7 +7,7 @@ export default defineEventHandler(event => {
   const lines = [
     '# Cap Escapade',
     '',
-    '> Guides en français sur les vols en montgolfière dans le Val de Loire et les excursions en escale en Italie. Chaque guide précise ses sources et la date de mise à jour. Les prix sont indicatifs.',
+    '> Guides en français pour préparer ses escales en Méditerranée. Trajets depuis le quai, budget pour deux et calcul de l’heure de retour au navire. Une rubrique distincte compare les vols en montgolfière dans le Val de Loire. Chaque guide indique ses sources et sa date de mise à jour.',
     '',
     '## Le site',
     '',

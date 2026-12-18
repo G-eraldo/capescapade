@@ -13,7 +13,7 @@ useSeoMeta({
   ogLocale: 'fr_FR',
   ogType: 'website',
   ogUrl: () => 'https://capescapade.fr' + route.path,
-  ogImage: 'https://capescapade.fr/images/val-de-loire.webp',
+  ogImage: 'https://capescapade.fr/images/manarola.webp',
   twitterCard: 'summary_large_image'
 })
 </script>

@@ -1,10 +1,11 @@
 <script setup>
 import { returnTime } from '~/utils/returnTime.js'
 
-const boarding = ref('18:00')
-const travel = ref(75)
-const transfer = ref(30)
-const margin = ref(45)
+const props = defineProps({ example: Object })
+const boarding = ref(props.example?.boarding ?? '18:00')
+const travel = ref(props.example?.travel ?? 75)
+const transfer = ref(props.example?.transfer ?? 30)
+const margin = ref(props.example?.margin ?? 45)
 const departure = computed(() => returnTime(boarding.value, travel.value, transfer.value, margin.value))
 </script>
 

@@ -4,6 +4,11 @@ Les photographies des guides sont distribuées avec leurs [crédits, liens vers 
 
 Le logo vectoriel `public/embleme.svg` a été dessiné pour Cap Escapade.
 
+Les photographies suivantes ont été redimensionnées en 1680 et 800 pixels de large et converties en WebP. Les droits de réutilisation commerciale sont vérifiés sur les fiches originales de Wikimedia Commons.
+
+- `public/images/marseille.webp` et `public/images/marseille-800.webp` — Vieux-Port de Marseille, Clément Bardot, 1er novembre 2016, [photographie originale](https://commons.wikimedia.org/wiki/File:Vieux-Port_de_Marseille,_France.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- `public/images/barcelone.webp` et `public/images/barcelone-800.webp` — Vue de Barcelone, zenilorac, 23 mai 2007, [photographie originale](https://commons.wikimedia.org/wiki/File:Vista_de_Barcelona.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
+
 Les deux créations suivantes ont été générées avec l’outil intégré ImageGen, puis optimisées en WebP. Il s’agit d’illustrations et leur géographie est indicative.
 
 ## public/images/val-de-loire.webp

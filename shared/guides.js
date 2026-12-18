@@ -1,13 +1,13 @@
 export const categories = {
+  'escales-croisiere': {
+    label: 'Escales de croisière',
+    title: 'Escales en autonomie, quel budget pour deux ?',
+    text: 'Comparez les trajets et les prix pour deux adultes en France, en Espagne et en Italie. Calculez à quelle heure quitter votre lieu de visite pour regagner le navire.'
+  },
   'montgolfiere': {
     label: 'Montgolfière',
     title: 'Vol en montgolfière aux châteaux de la Loire',
     text: 'Quel prix pour deux à Amboise, Chenonceau ou Blois ? Comparez les rendez-vous, les billets pour le week-end et les conditions de report avant de choisir votre vol.'
-  },
-  'escales-croisiere': {
-    label: 'Escales de croisière',
-    title: 'Excursions en escale de croisière en Italie',
-    text: 'Rome, les Cinque Terre, Pise ou Pompéi ? Comparez les trajets depuis le port, le budget pour deux et le temps de visite avant de remonter à bord.'
   }
 }
 
@@ -46,6 +46,8 @@ export const guides = [
   {
     category: "escales-croisiere",
     slug: "la-spezia",
+    destination: "Cinque Terre en train",
+    photoPlace: "Manarola",
     published: "2026-12-13",
     updated: "2026-12-15",
     getYourGuide: {
@@ -77,6 +79,8 @@ export const guides = [
   {
     category: "escales-croisiere",
     slug: "civitavecchia",
+    destination: "Rome en train ou en car",
+    photoPlace: "Rome",
     published: "2026-12-13",
     updated: "2026-12-14",
     getYourGuide: {
@@ -138,27 +142,35 @@ export const guides = [
   {
     category: "escales-croisiere",
     slug: "livourne",
+    destination: "Pise ou Florence et Pise",
+    photoPlace: "Pise",
     published: "2026-12-13",
-    updated: "2026-12-14",
+    updated: "2026-12-18",
     getYourGuide: {
       url: "https://www.getyourguide.fr/livourne-l427/excursion-a-livourne-florence-la-tour-de-pise-et-l-accademia-t80967/?partner_id=MCOBRYB&utm_medium=online_publisher",
       note: "Florence et Pise, entrées selon la formule."
     },
     country: "Italie",
     place: "Livourne",
-    title: "Pise ou Florence et Pise en escale à Livourne ?",
+    title: "Escale à Livourne, faut-il choisir le train ou le car pour Pise ?",
     image: "pise",
     alt: "Le baptistère, la cathédrale et la tour penchée de Pise",
     duration: "8 h environ",
-    tags: "Italie croisières Toscane famille enfants Pise Florence bus",
+    tags: "Italie croisières Toscane famille enfants Pise Florence bus train car gare",
     price: 40,
+    label: "Florence et Pise en car",
+    alternatives: [
+      { offer: "Pise seule en car, hors navette", price: 30, partner: "Civitatours", url: "https://www.civitatours.fr/produit/transferts-toscane/bus-pise/", referenceLabel: "Voir le car pour Pise" },
+      { offer: "Pise en bus et train à 3 € par trajet, hors navette", label: "Pise en train", price: 10, partner: "Simulation", url: "https://www.trenitalia.com/en.html", referenceLabel: "Vérifier sur Trenitalia" },
+      { offer: "Florence en bus et train à 11,40 € par trajet, hors navette", label: "Florence en train", price: 26.8, partner: "Simulation", url: "https://www.trenitalia.com/en.html", referenceLabel: "Vérifier sur Trenitalia" }
+    ],
     offer: "Aller-retour en car, Florence et Pise",
     partner: "Civitatours",
     url: "https://www.civitatours.fr/produit/transferts-toscane/bus-livourne-florence-pise/",
-    summary: "Depuis Livourne, Civitatours annonce 60 € pour deux adultes vers Pise et 80 € pour le circuit Florence et Pise. En ajoutant Florence, vous passez de 2 h 30 à 1 h d’arrêt à Pise, marche comprise. Si vous voulez monter dans la tour, privilégiez Pise seule.",
+    summary: "Depuis le centre de Livourne, aller à Pise à deux revient à 20 € en bus et en train si chaque billet de train coûte 3 €. Le car du matin coûte 60 € à deux et évite la correspondance en gare. Pour visiter aussi Florence, comptez 80 € à deux en car. Ajoutez la navette depuis le bateau.",
     tip: "À Livourne, le car part de la via Claudio Cogorano. Vérifiez où vous dépose la navette du bateau et comment rejoindre le quai après l’excursion.",
-    seoTitle: "Escale à Livourne, Pise seule ou avec Florence ?",
-    description: "Comparez les excursions vers Pise et Florence depuis Livourne. Horaires de car, marche jusqu’à la tour de Pise et tarif pour deux adultes ou une famille.",
+    seoTitle: "Escale à Livourne, Pise et Florence en train ou en car",
+    description: "Depuis Livourne, comparez le train et le car pour Pise ou Florence. Budget pour deux, marche jusqu’à la tour et choix du train de retour vers le navire.",
     viator: {
       url: "https://www.viator.com/fr-FR/tours/Livorno/LIVORNO-FIRENZE-PISA-LOW-COST-TRANSFER/d22138-6980P29",
       affiliateUrl: "https://www.viator.com/fr-FR/tours/Livorno/LIVORNO-FIRENZE-PISA-LOW-COST-TRANSFER/d22138-6980P29?pid=P00337633&mcid=42383&medium=link",
@@ -200,6 +212,8 @@ export const guides = [
   {
     category: "escales-croisiere",
     slug: "naples",
+    destination: "Pompéi depuis le port",
+    photoPlace: "Pompéi",
     published: "2026-12-15",
     updated: "2026-12-15",
     country: "Italie",
@@ -228,6 +242,77 @@ export const guides = [
       url: "https://www.getyourguide.fr/pompei-campanie-l156880/decouvrez-pompei-visite-a-pied-en-francais-de-la-ville-ensevelie-t825786/?partner_id=MCOBRYB&utm_medium=online_publisher",
       note: "Visite de deux heures sur place. Vérifiez la langue du créneau et organisez le trajet depuis Naples."
     }
+  },
+  {
+    category: "escales-croisiere",
+    slug: "marseille",
+    published: "2026-12-18",
+    updated: "2026-12-18",
+    place: "Marseille",
+    country: "France",
+    photoPlace: "Vieux-Port",
+    destination: "Le Vieux-Port depuis le terminal MPCT",
+    title: "Escale à Marseille en croisière, du terminal au Vieux-Port",
+    image: "marseille",
+    alt: "Voiliers amarrés au Vieux-Port de Marseille devant les façades du quai",
+    duration: "Demi-journée",
+    tags: "MPCT croisière navette gratuite port centre ville Joliette Mucem 35T bus Panier",
+    price: 0,
+    offer: "Navette gratuite et marche depuis la Joliette",
+    label: "Navette et marche",
+    partner: "Port de Marseille",
+    url: "https://www.marseille-tourisme.com/organisez-votre-sejour/acces-et-infos-pratiques/arriver-a-marseille/acceder-au-port-de-croisiere-marseille/",
+    referenceLabel: "Repérer la navette gratuite",
+    alternatives: [
+      { offer: "35T aller-retour en SOLO puis marche", label: "35T avec titres SOLO", price: 4, partner: "RTM", url: "https://www.rtm.fr/croisieristes", referenceLabel: "Voir les horaires du 35T" },
+      { offer: "35T aller-retour avec achat à bord puis marche", label: "35T avec achat à bord", price: 5, partner: "RTM", url: "https://www.rtm.fr/croisieristes", referenceLabel: "Voir les horaires du 35T" }
+    ],
+    summary: "La navette gratuite de la porte 4 vous dépose à la Joliette. Comptez ensuite environ 25 minutes à pied pour atteindre le Vieux-Port. À deux, le trajet aller-retour peut rester gratuit si vous prévoyez aussi cette marche pour le retour.",
+    tip: "Photographiez le portail du 9 quai du Lazaret en arrivant à la Joliette. Demandez sur place le dernier départ pour votre bateau. Le bus 35T et la navette gratuite ont des arrêts et des horaires distincts.",
+    seoTitle: "Escale à Marseille, navette du port au Vieux-Port",
+    description: "De la porte 4 du terminal MPCT à la Joliette, comparez navette gratuite et bus 35T. Calculez combien de temps passer au Vieux-Port avant de rentrer à bord.",
+    viator: {
+      title: "Le Panier à pied",
+      note: "Visite guidée d’environ deux heures au départ du métro Vieux-Port, avec retour au même endroit. Vérifiez la langue et l’heure de fin. Trajet depuis le bateau à organiser.",
+      url: "https://www.viator.com/tours/Marseille/Guided-Walking-Tour-in-Marseille/d485-325421P27",
+      affiliateUrl: "https://www.viator.com/tours/Marseille/Guided-Walking-Tour-in-Marseille/d485-325421P27?pid=P00337633&mcid=42383&medium=link"
+    }
+  },
+  {
+    category: "escales-croisiere",
+    slug: "barcelone",
+    published: "2026-12-18",
+    updated: "2026-12-18",
+    place: "Barcelone",
+    country: "Espagne",
+    photoPlace: "Barcelone",
+    destination: "Du Cruise Bus à la Sagrada Família",
+    title: "Escale à Barcelone, quel créneau choisir pour la Sagrada Família ?",
+    image: "barcelone",
+    alt: "Panorama de Barcelone avec la Sagrada Família et la Méditerranée en 2007",
+    duration: "Demi-journée",
+    tags: "port croisière Adossat navette Cruise Bus métro billet Sagrada Familia Rambla",
+    price: 37,
+    label: "Basilique en janv. 2027",
+    offer: "Cruise Bus, métro et entrée simple en janvier 2027",
+    partner: "Visite libre",
+    url: "https://sagradafamilia.org/en/web/guest/sagrada-familia-ticket",
+    referenceLabel: "Voir les billets officiels",
+    alternatives: [
+      { offer: "Cruise Bus, métro et entrée simple en décembre 2026", label: "Basilique en déc. 2026", price: 36.8, partner: "Visite libre" },
+      { offer: "Cruise Bus et métro en janvier 2027, sans entrée", label: "Façades en janv. 2027", price: 11, partner: "Transport", url: "https://cruisebus.barcelona/es/", referenceLabel: "Voir le Cruise Bus" },
+      { offer: "Cruise Bus et promenade à pied", label: "Balade à pied", price: 5, partner: "Transport", url: "https://cruisebus.barcelona/es/", referenceLabel: "Voir le Cruise Bus" }
+    ],
+    summary: "Si vous sortez du navire à 9 h au quai Adossat, notre exemple vous amène à la Sagrada Família à 10 h 30. Une demi-heure de retard suffit à effacer toute votre avance pour un billet de 11 h. Voici comment choisir votre créneau et garder du temps pour rentrer.",
+    tip: "La basilique refuse les arrivées tardives. Pour une visite guidée, prévoyez aussi le temps de rejoindre le guide à son adresse de rendez-vous. La visite peut commencer avant l’heure d’entrée.",
+    seoTitle: "Escale à Barcelone, Cruise Bus et Sagrada Família",
+    description: "Depuis le port de Barcelone, repérez le Cruise Bus, calculez le budget pour deux et choisissez un créneau à la Sagrada Família compatible avec votre retour.",
+    viator: {
+      title: "La basilique avec un guide",
+      note: "Environ 1 h 30, entrée comprise, sans les tours. Rendez-vous au 311 carrer de Sardenya. Vérifiez le créneau en français et l’heure de présentation. Transport à votre charge.",
+      url: "https://www.viator.com/fr-FR/tours/Barcelona/Sagrada-Familia-Guided-Tour-with-Skip-the-Line-Ticket/d562-2140SAGRADA",
+      affiliateUrl: "https://www.viator.com/fr-FR/tours/Barcelona/Sagrada-Familia-Guided-Tour-with-Skip-the-Line-Ticket/d562-2140SAGRADA?pid=P00337633&mcid=42383&medium=link"
+    }
   }
 ].map(guide => ({
   ...guide,
@@ -235,3 +320,5 @@ export const guides = [
   url: guide.url || guide.viator.url,
   affiliateUrl: guide.affiliateUrl || (guide.partner === "Viator" ? guide.viator.affiliateUrl : "")
 }))
+
+export const ports = guides.filter(guide => guide.category === 'escales-croisiere')

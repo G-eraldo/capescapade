@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { guides, categories } from '../shared/guides.js'
+import { guides, categories, ports } from '../shared/guides.js'
 
 // Vérifications GET uniquement. Aucun script tiers ou bouton marchand n’est exécuté.
 const origin = new URL(process.argv[2] || 'http://127.0.0.1:3000').origin
@@ -37,6 +37,10 @@ for (const path of [...paths, ...privatePaths]) {
   const title = body.match(/<title>(.+?)<\/title>/)?.[1]
   assert.ok(title && !titles.has(title), path)
   titles.add(title)
+  const header = body.match(/<header\b[^>]*>([\s\S]*?)<\/header>/)?.[1] || ''
+  const portLinks = [...header.matchAll(/href="(\/escales-croisiere\/[^"]+)"/g)].map(m => m[1])
+  assert.deepEqual(portLinks.sort(), ports.map(port => port.path).sort(), path)
+  assert.ok(header.includes('href="/montgolfiere"'), path)
   assert.ok(body.includes('href="' + publicOrigin + path + '"') && body.includes('name="google-site-verification"'), path)
   assert.equal(/<meta [^>]*content="[^"]*noindex/.test(body), privatePaths.includes(path), path)
   for (const [, tag, attrs, value] of body.matchAll(/<(script|style)([^>]*)>([\s\S]*?)<\/\1>/gi)) {
@@ -55,6 +59,17 @@ for (const path of [...paths, ...privatePaths]) {
   const graph = data['@graph']
   const page = graph.find(n => n['@id'] === publicOrigin + path + '#page')
   assert.equal(page.url, publicOrigin + path)
+  if (path === '/') {
+    assert.match(title, /Escales de croisière en Méditerranée/)
+    assert.doesNotMatch(title, /Europe|montgolfière/i)
+    assert.deepEqual(page.mainEntity.itemListElement.map(item => item.url), ports.map(port => publicOrigin + port.path))
+    const main = body.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] || ''
+    for (const link of [...ports.map(p => p.path), '/montgolfiere', '/escales-croisiere#compare',
+      '/escales-croisiere#heure-retour', '/escales-croisiere/la-spezia#train-card']) {
+      assert.ok(main.includes('href="' + link + '"'), link)
+    }
+  }
+  if (path === '/a-propos') assert.ok(body.includes('Gérald François') && body.includes('id="methode"'))
   const category = path.slice(1)
   if (Object.hasOwn(categories, category)) {
     if (category === 'escales-croisiere') assert.ok(body.includes('id="heure-retour"') && body.includes('15 h 30'))
@@ -65,6 +80,10 @@ for (const path of [...paths, ...privatePaths]) {
   }
   const guide = guides.find(g => g.path === path)
   if (guide) {
+    if (guide.alternatives) {
+      assert.ok(body.includes('id="heure-retour"') && body.includes('Formule par adulte'), path)
+      for (const option of guide.alternatives) assert.ok(body.includes(option.label || option.offer), path)
+    }
     assert.equal(body.includes('id="train-card"'), guide.slug === 'la-spezia', path)
     if (guide.slug === 'naples') {
       assert.ok(body.includes('53,20 €') && body.includes('14 h 43') && body.includes('15 h 13'))
